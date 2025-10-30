@@ -40,6 +40,12 @@ export default function Booking() {
   // Fetch vehicle details
   const { data: vehicle, isLoading: vehicleLoading } = useQuery<Vehicle>({
     queryKey: ["/api/vehicles", vehicleId],
+    queryFn: async () => {
+      if (!vehicleId) throw new Error("No vehicle ID provided");
+      const response = await fetch(`/api/vehicles/${vehicleId}`);
+      if (!response.ok) throw new Error("Failed to fetch vehicle");
+      return response.json();
+    },
     enabled: !!vehicleId,
   });
 
