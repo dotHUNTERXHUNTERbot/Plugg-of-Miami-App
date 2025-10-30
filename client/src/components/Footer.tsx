@@ -4,8 +4,8 @@ import { Facebook, Instagram, Twitter } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="bg-card border-t" data-testid="footer">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 gap-8 mb-8">
           <div>
             <h3 className="text-xl font-bold text-primary mb-4" data-testid="text-footer-brand">
               Miami Luxury Rentals
@@ -109,7 +109,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+        <div className="border-t pt-8 flex flex-col justify-between items-center gap-4 text-sm text-muted-foreground">
           <p data-testid="text-footer-copyright">
             © 2024 Miami Luxury Rentals. All rights reserved.
           </p>

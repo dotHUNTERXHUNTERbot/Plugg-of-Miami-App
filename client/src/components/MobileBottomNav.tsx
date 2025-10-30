@@ -20,7 +20,7 @@ export default function MobileBottomNav() {
   if (location !== "/") return null;
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-lg" aria-label="Mobile navigation">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-lg" aria-label="Mobile navigation">
       <div className="flex items-center justify-around p-2">
         {navItems.map((item, index) => {
           const Icon = item.icon;

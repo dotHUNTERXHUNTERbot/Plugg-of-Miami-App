@@ -39,11 +39,11 @@ export default function VehicleCard({
         </div>
       </div>
       
-      <div className="p-4 sm:p-6">
-        <h3 className="text-xl sm:text-2xl font-bold mb-2" data-testid={`text-vehicle-name-${id}`}>
+      <div className="p-4">
+        <h3 className="text-xl font-bold mb-2" data-testid={`text-vehicle-name-${id}`}>
           {name}
         </h3>
-        <p className="text-sm text-accent font-medium mb-4 sm:mb-6" data-testid={`text-deposit-${id}`}>
+        <p className="text-sm text-accent font-medium mb-4" data-testid={`text-deposit-${id}`}>
           ${deposit} deposit
         </p>
         <Button 
