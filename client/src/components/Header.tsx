@@ -1,0 +1,108 @@
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Phone, Menu, X } from "lucide-react";
+
+export default function Header() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "bg-background/95 backdrop-blur-md border-b" : "bg-transparent"
+      }`}
+      data-testid="header"
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20 gap-4">
+          <Link href="/">
+            <div className="flex items-center gap-2 cursor-pointer" data-testid="link-logo">
+              <div className="text-2xl font-bold text-primary">Miami</div>
+              <div className={`text-2xl font-bold ${isScrolled ? "text-foreground" : "text-white"}`}>
+                Luxury Rentals
+              </div>
+            </div>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-8">
+            <Link href="/" data-testid="link-fleet">
+              <span className={`font-medium cursor-pointer hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
+                Fleet
+              </span>
+            </Link>
+            <Link href="/" data-testid="link-pricing">
+              <span className={`font-medium cursor-pointer hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
+                Pricing
+              </span>
+            </Link>
+            <Link href="/" data-testid="link-about">
+              <span className={`font-medium cursor-pointer hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
+                About
+              </span>
+            </Link>
+            <Link href="/" data-testid="link-contact">
+              <span className={`font-medium cursor-pointer hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}>
+                Contact
+              </span>
+            </Link>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-4">
+            <a href="tel:+13055551234" className={`flex items-center gap-2 font-medium ${isScrolled ? "text-foreground" : "text-white"}`} data-testid="link-phone">
+              <Phone className="w-4 h-4" />
+              (305) 555-1234
+            </a>
+            <Button variant="default" data-testid="button-book">
+              Book Now
+            </Button>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            data-testid="button-menu-toggle"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </Button>
+        </div>
+      </div>
+
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-background border-t" data-testid="mobile-menu">
+          <div className="px-4 py-6 space-y-4">
+            <Link href="/" data-testid="link-fleet-mobile">
+              <div className="block py-2 font-medium text-foreground hover:text-primary">Fleet</div>
+            </Link>
+            <Link href="/" data-testid="link-pricing-mobile">
+              <div className="block py-2 font-medium text-foreground hover:text-primary">Pricing</div>
+            </Link>
+            <Link href="/" data-testid="link-about-mobile">
+              <div className="block py-2 font-medium text-foreground hover:text-primary">About</div>
+            </Link>
+            <Link href="/" data-testid="link-contact-mobile">
+              <div className="block py-2 font-medium text-foreground hover:text-primary">Contact</div>
+            </Link>
+            <a href="tel:+13055551234" className="flex items-center gap-2 py-2 font-medium text-foreground" data-testid="link-phone-mobile">
+              <Phone className="w-4 h-4" />
+              (305) 555-1234
+            </a>
+            <Button variant="default" className="w-full" data-testid="button-book-mobile">
+              Book Now
+            </Button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
