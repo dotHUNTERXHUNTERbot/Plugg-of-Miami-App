@@ -24,8 +24,9 @@ Preferred communication style: Simple, everyday language.
 - Single-page application with route-based code splitting
 - Component hierarchy: Pages → Feature Components → UI Components
 - Shared UI components from shadcn/ui library located in `client/src/components/ui/`
-- Custom feature components in `client/src/components/` (Header, Hero, VehicleFleet, Features, Stats, Footer)
+- Custom feature components in `client/src/components/` (Header, Hero, VehicleFleet, VehicleCard, CategoryFilter, Features, Stats, Footer, MobileBottomNav)
 - Pages in `client/src/pages/` (Home, Booking, NotFound)
+- Mobile-specific components: MobileBottomNav (bottom navigation), CategoryFilter (vehicle filtering)
 
 **Routing Strategy**
 - Client-side routing using Wouter (lightweight alternative to React Router)
@@ -107,13 +108,21 @@ Preferred communication style: Simple, everyday language.
 - Viewport optimized for mobile devices with proper scaling
 - iOS-specific meta tags for web app capabilities and status bar styling
 
-**Mobile Optimizations**
+**Mobile App Features**
+- Bottom navigation bar (Home, Fleet, Contact, Menu) for thumb-reach navigation
+- Category filter pills with horizontal scroll for easy vehicle filtering
 - Touch-friendly interactions: 44px minimum tap targets (accessibility compliant)
+- Active touch states on all interactive elements
+- Bottom padding on pages to accommodate fixed navigation
+- Keyboard accessible with proper ARIA labels and semantics
+
+**Mobile Optimizations**
 - Mobile-specific CSS: Touch hover states disabled, active states enabled
 - Responsive typography: Scales from mobile (text-base) to desktop (text-xl)
 - Adaptive layout: Single column on mobile, grid layouts on tablet/desktop
 - Mobile menu with proper tap target sizes
 - Form inputs optimized for mobile keyboards
+- Scrollbar hiding for horizontal scroll elements
 
 ### Authentication & Authorization
 
