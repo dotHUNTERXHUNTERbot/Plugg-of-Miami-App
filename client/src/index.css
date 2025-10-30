@@ -243,6 +243,16 @@
 }
 
 @layer utilities {
+  /* Scrollbar hide utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Mobile touch optimizations */
   @media (hover: none) and (pointer: coarse) {
     .hover-elevate:hover::after,

@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import Booking from "@/pages/Booking";
 import NotFound from "@/pages/not-found";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <MobileBottomNav />
       </TooltipProvider>
     </QueryClientProvider>
   );

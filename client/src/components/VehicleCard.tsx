@@ -24,7 +24,7 @@ export default function VehicleCard({
   };
 
   return (
-    <Card className="overflow-hidden hover-elevate transition-all duration-300 group" data-testid={`card-vehicle-${id}`}>
+    <Card className="overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 group" data-testid={`card-vehicle-${id}`}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={image}
@@ -39,15 +39,16 @@ export default function VehicleCard({
         </div>
       </div>
       
-      <div className="p-6">
-        <h3 className="text-2xl font-bold mb-2" data-testid={`text-vehicle-name-${id}`}>
+      <div className="p-4 sm:p-6">
+        <h3 className="text-xl sm:text-2xl font-bold mb-2" data-testid={`text-vehicle-name-${id}`}>
           {name}
         </h3>
-        <p className="text-sm text-accent font-medium mb-6" data-testid={`text-deposit-${id}`}>
+        <p className="text-sm text-accent font-medium mb-4 sm:mb-6" data-testid={`text-deposit-${id}`}>
           ${deposit} deposit
         </p>
         <Button 
-          variant="default" 
+          variant="default"
+          size="lg"
           className="w-full" 
           onClick={handleReserve} 
           data-testid={`button-reserve-${id}`}
