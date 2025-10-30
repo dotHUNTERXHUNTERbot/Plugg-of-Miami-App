@@ -94,7 +94,9 @@ Preferred communication style: Simple, everyday language.
 - IStorage interface defines contract for data operations
 - MemStorage implementation for development (in-memory storage with pre-seeded vehicles)
 - Designed for easy swap to database-backed implementation
-- Initial vehicle data includes economy, SUV, and luxury categories
+- Real vehicle inventory from pluggofmiami.com: 12 exotic cars including Lamborghini Urus ($1,000/day), Rolls Royce Cullinan ($1,200/day), Mercedes G63 ($750/day), Maybach SUV ($900/day), and others
+- Vehicle images hosted on pluggofmiami.com CDN
+- Categories: Exotic, Luxury, Ultra Luxury, SUV, Electric
 
 ### Mobile & PWA Support
 
@@ -153,9 +155,10 @@ Preferred communication style: Simple, everyday language.
 - Replit-specific plugins for development experience (@replit/vite-plugin-*)
 
 **Image Assets**
-- Vehicle images from Unsplash CDN (auto-optimized via URL parameters)
+- Vehicle images from pluggofmiami.com CDN (actual fleet photos)
 - Local logo asset stored in `attached_assets/` directory
 - PWA icons (192x192, 512x512) for mobile installation
+- All 12 vehicles use real images from the Pluggo of Miami website
 
 **PWA Support**
 - Progressive Web App manifest configured for installable experience
