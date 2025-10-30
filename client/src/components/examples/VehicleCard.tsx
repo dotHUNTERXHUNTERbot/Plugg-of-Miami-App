@@ -6,13 +6,9 @@ export default function VehicleCardExample() {
     <VehicleCard
       id="1"
       name="Ferrari 488 Spider"
-      category="Exotic"
       image={ferrariImage}
-      price={899}
-      passengers={2}
-      transmission="Automatic"
-      fuelType="Premium"
-      luggage={2}
+      price={1200}
+      deposit={2000}
     />
   );
 }
