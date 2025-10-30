@@ -11,7 +11,7 @@ export interface IStorage {
   // Booking operations
   createBooking(booking: InsertBooking): Promise<Booking>;
   getBookingById(id: string): Promise<Booking | undefined>;
-  updateBookingPaymentStatus(id: string, status: string, paymentIntentId?: string): Promise<Booking | undefined>;
+  updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
   getBookingsByDateRange(vehicleId: string, startDate: Date, endDate: Date): Promise<Booking[]>;
 }
 
@@ -30,8 +30,8 @@ export class MemStorage implements IStorage {
       {
         name: "Toyota Camry",
         category: "Economy",
-        image: "/images/economy-sedan.png",
-        pricePerDay: "49.00",
+        image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&auto=format&fit=crop",
+        pricePerDay: "150.00",
         passengers: 5,
         transmission: "Automatic",
         fuelType: "Regular",
@@ -41,8 +41,8 @@ export class MemStorage implements IStorage {
       {
         name: "Range Rover Sport",
         category: "SUV",
-        image: "/images/range-rover.png",
-        pricePerDay: "299.00",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&auto=format&fit=crop",
+        pricePerDay: "350.00",
         passengers: 7,
         transmission: "Automatic",
         fuelType: "Premium",
@@ -52,8 +52,8 @@ export class MemStorage implements IStorage {
       {
         name: "Ferrari 488 Spider",
         category: "Exotic",
-        image: "/images/ferrari.png",
-        pricePerDay: "899.00",
+        image: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800&auto=format&fit=crop",
+        pricePerDay: "1200.00",
         passengers: 2,
         transmission: "Automatic",
         fuelType: "Premium",
@@ -63,8 +63,8 @@ export class MemStorage implements IStorage {
       {
         name: "Jeep Wrangler",
         category: "SUV",
-        image: "/images/jeep.png",
-        pricePerDay: "129.00",
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop",
+        pricePerDay: "200.00",
         passengers: 5,
         transmission: "Automatic",
         fuelType: "Regular",
@@ -74,8 +74,8 @@ export class MemStorage implements IStorage {
       {
         name: "Porsche 911",
         category: "Luxury",
-        image: "/images/porsche.png",
-        pricePerDay: "599.00",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop",
+        pricePerDay: "750.00",
         passengers: 4,
         transmission: "Automatic",
         fuelType: "Premium",
@@ -86,7 +86,11 @@ export class MemStorage implements IStorage {
 
     initialVehicles.forEach(vehicle => {
       const id = randomUUID();
-      this.vehicles.set(id, { ...vehicle, id });
+      this.vehicles.set(id, {
+        ...vehicle,
+        id,
+        available: vehicle.available ?? 1,
+      });
     });
   }
 
@@ -122,9 +126,9 @@ export class MemStorage implements IStorage {
       id,
       pickupDate: new Date(insertBooking.pickupDate),
       returnDate: new Date(insertBooking.returnDate),
+      additionalRequests: insertBooking.additionalRequests || null,
       createdAt: new Date(),
-      paymentStatus: "pending",
-      stripePaymentIntentId: null,
+      status: "pending",
     };
     this.bookings.set(id, booking);
     return booking;
@@ -134,18 +138,16 @@ export class MemStorage implements IStorage {
     return this.bookings.get(id);
   }
 
-  async updateBookingPaymentStatus(
+  async updateBookingStatus(
     id: string,
-    status: string,
-    paymentIntentId?: string
+    status: string
   ): Promise<Booking | undefined> {
     const booking = this.bookings.get(id);
     if (!booking) return undefined;
 
     const updatedBooking: Booking = {
       ...booking,
-      paymentStatus: status,
-      stripePaymentIntentId: paymentIntentId || booking.stripePaymentIntentId,
+      status,
     };
     this.bookings.set(id, updatedBooking);
     return updatedBooking;
@@ -159,7 +161,7 @@ export class MemStorage implements IStorage {
     return Array.from(this.bookings.values()).filter(
       (booking) =>
         booking.vehicleId === vehicleId &&
-        booking.paymentStatus !== "cancelled" &&
+        booking.status !== "cancelled" &&
         ((booking.pickupDate >= startDate && booking.pickupDate <= endDate) ||
           (booking.returnDate >= startDate && booking.returnDate <= endDate) ||
           (booking.pickupDate <= startDate && booking.returnDate >= endDate))

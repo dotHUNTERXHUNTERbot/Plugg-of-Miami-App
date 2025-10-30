@@ -25,9 +25,9 @@ export const bookings = pgTable("bookings", {
   pickupDate: timestamp("pickup_date").notNull(),
   returnDate: timestamp("return_date").notNull(),
   pickupLocation: text("pickup_location").notNull(),
+  additionalRequests: text("additional_requests"),
   totalPrice: numeric("total_price", { precision: 10, scale: 2 }).notNull(),
-  paymentStatus: text("payment_status").notNull().default("pending"),
-  stripePaymentIntentId: text("stripe_payment_intent_id"),
+  status: text("status").notNull().default("pending"),
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
@@ -38,9 +38,11 @@ export const insertVehicleSchema = createInsertSchema(vehicles).omit({
 export const insertBookingSchema = createInsertSchema(bookings).omit({
   id: true,
   createdAt: true,
+  status: true,
 }).extend({
   pickupDate: z.string(),
   returnDate: z.string(),
+  additionalRequests: z.string().optional(),
 });
 
 export type InsertVehicle = z.infer<typeof insertVehicleSchema>;

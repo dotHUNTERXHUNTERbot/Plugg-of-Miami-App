@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -16,8 +17,10 @@ export default function VehicleCard({
   price,
   deposit,
 }: VehicleCardProps) {
+  const [, setLocation] = useLocation();
+  
   const handleReserve = () => {
-    console.log("Reserve vehicle:", id);
+    setLocation(`/booking?vehicle=${id}`);
   };
 
   return (

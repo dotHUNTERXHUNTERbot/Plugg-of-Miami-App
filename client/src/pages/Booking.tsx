@@ -1,0 +1,339 @@
+import { useState } from "react";
+import { useLocation } from "wouter";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { ArrowLeft } from "lucide-react";
+
+interface Vehicle {
+  id: string;
+  name: string;
+  image: string;
+  pricePerDay: string;
+}
+
+export default function Booking() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  
+  // Get vehicle ID from URL
+  const vehicleId = new URLSearchParams(window.location.search).get("vehicle");
+  
+  const [formData, setFormData] = useState({
+    customerName: "",
+    customerEmail: "",
+    customerPhone: "",
+    pickupDate: "",
+    pickupTime: "10:00",
+    returnDate: "",
+    returnTime: "10:00",
+    pickupLocation: "",
+    additionalRequests: "",
+  });
+
+  // Fetch vehicle details
+  const { data: vehicle, isLoading: vehicleLoading } = useQuery<Vehicle>({
+    queryKey: ["/api/vehicles", vehicleId],
+    enabled: !!vehicleId,
+  });
+
+  // Booking mutation
+  const bookingMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      if (!vehicleId) throw new Error("No vehicle selected");
+      
+      const pickupDateTime = `${data.pickupDate}T${data.pickupTime}:00`;
+      const returnDateTime = `${data.returnDate}T${data.returnTime}:00`;
+      
+      // Calculate total price
+      const days = Math.ceil(
+        (new Date(returnDateTime).getTime() - new Date(pickupDateTime).getTime()) / 
+        (1000 * 60 * 60 * 24)
+      );
+      const totalPrice = (parseFloat(vehicle?.pricePerDay || "0") * days).toFixed(2);
+
+      return apiRequest("POST", "/api/bookings", {
+        vehicleId,
+        customerName: data.customerName,
+        customerEmail: data.customerEmail,
+        customerPhone: data.customerPhone,
+        pickupDate: pickupDateTime,
+        returnDate: returnDateTime,
+        pickupLocation: data.pickupLocation,
+        additionalRequests: data.additionalRequests,
+        totalPrice,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
+      toast({
+        title: "Booking Submitted!",
+        description: "We'll contact you shortly to confirm your reservation.",
+      });
+      setTimeout(() => setLocation("/"), 2000);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Booking Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Basic validation
+    if (!formData.pickupDate || !formData.returnDate) {
+      toast({
+        title: "Missing Dates",
+        description: "Please select pickup and return dates",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (new Date(formData.returnDate) <= new Date(formData.pickupDate)) {
+      toast({
+        title: "Invalid Dates",
+        description: "Return date must be after pickup date",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    bookingMutation.mutate(formData);
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  if (vehicleLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  if (!vehicle) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <div className="max-w-2xl mx-auto px-4 py-20 text-center">
+          <h1 className="text-3xl font-bold mb-4">Vehicle Not Found</h1>
+          <Button onClick={() => setLocation("/")} data-testid="button-back-home">
+            Return Home
+          </Button>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <div className="max-w-4xl mx-auto px-4 py-20">
+        <Button
+          variant="ghost"
+          onClick={() => setLocation("/")}
+          className="mb-6"
+          data-testid="button-back"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Fleet
+        </Button>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <img
+              src={vehicle.image}
+              alt={vehicle.name}
+              className="w-full rounded-lg"
+              data-testid="img-vehicle"
+            />
+          </div>
+          <div className="flex flex-col justify-center">
+            <h1 className="text-4xl font-bold mb-4" data-testid="text-vehicle-name">
+              {vehicle.name}
+            </h1>
+            <p className="text-3xl font-bold text-primary mb-2" data-testid="text-price">
+              ${vehicle.pricePerDay}/day
+            </p>
+          </div>
+        </div>
+
+        <Card className="p-8">
+          <h2 className="text-2xl font-bold mb-6" data-testid="text-form-title">
+            Reservation Details
+          </h2>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="customerName" className="block text-sm font-medium mb-2">
+                  Full Name *
+                </label>
+                <Input
+                  id="customerName"
+                  name="customerName"
+                  value={formData.customerName}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-name"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="customerEmail" className="block text-sm font-medium mb-2">
+                  Email *
+                </label>
+                <Input
+                  id="customerEmail"
+                  name="customerEmail"
+                  type="email"
+                  value={formData.customerEmail}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-email"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="customerPhone" className="block text-sm font-medium mb-2">
+                  Phone Number *
+                </label>
+                <Input
+                  id="customerPhone"
+                  name="customerPhone"
+                  type="tel"
+                  value={formData.customerPhone}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-phone"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="pickupLocation" className="block text-sm font-medium mb-2">
+                  Pickup Location *
+                </label>
+                <Input
+                  id="pickupLocation"
+                  name="pickupLocation"
+                  placeholder="Hotel, Airport, or Address"
+                  value={formData.pickupLocation}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-location"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="pickupDate" className="block text-sm font-medium mb-2">
+                  Pickup Date *
+                </label>
+                <Input
+                  id="pickupDate"
+                  name="pickupDate"
+                  type="date"
+                  value={formData.pickupDate}
+                  onChange={handleChange}
+                  min={new Date().toISOString().split("T")[0]}
+                  required
+                  data-testid="input-pickup-date"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="pickupTime" className="block text-sm font-medium mb-2">
+                  Pickup Time *
+                </label>
+                <Input
+                  id="pickupTime"
+                  name="pickupTime"
+                  type="time"
+                  value={formData.pickupTime}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-pickup-time"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="returnDate" className="block text-sm font-medium mb-2">
+                  Return Date *
+                </label>
+                <Input
+                  id="returnDate"
+                  name="returnDate"
+                  type="date"
+                  value={formData.returnDate}
+                  onChange={handleChange}
+                  min={formData.pickupDate || new Date().toISOString().split("T")[0]}
+                  required
+                  data-testid="input-return-date"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="returnTime" className="block text-sm font-medium mb-2">
+                  Return Time *
+                </label>
+                <Input
+                  id="returnTime"
+                  name="returnTime"
+                  type="time"
+                  value={formData.returnTime}
+                  onChange={handleChange}
+                  required
+                  data-testid="input-return-time"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="additionalRequests" className="block text-sm font-medium mb-2">
+                Additional Requests (Optional)
+              </label>
+              <Textarea
+                id="additionalRequests"
+                name="additionalRequests"
+                value={formData.additionalRequests}
+                onChange={handleChange}
+                rows={4}
+                placeholder="Any special requests or questions..."
+                data-testid="textarea-requests"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full text-lg"
+              disabled={bookingMutation.isPending}
+              data-testid="button-submit"
+            >
+              {bookingMutation.isPending ? "Submitting..." : "Submit Reservation"}
+            </Button>
+
+            <p className="text-sm text-muted-foreground text-center">
+              * We'll contact you within 24 hours to confirm your reservation and collect payment
+            </p>
+          </form>
+        </Card>
+      </div>
+      <Footer />
+    </div>
+  );
+}
