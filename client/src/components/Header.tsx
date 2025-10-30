@@ -73,7 +73,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="md:hidden min-h-[44px] min-w-[44px]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-menu-toggle"
           >
@@ -84,24 +84,24 @@ export default function Header() {
 
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background border-t" data-testid="mobile-menu">
-          <div className="px-4 py-6 space-y-4">
+          <div className="px-4 py-6 space-y-2">
             <Link href="/" data-testid="link-fleet-mobile">
-              <div className="block py-2 font-medium text-foreground hover:text-primary">Fleet</div>
+              <div className="block py-3 font-medium text-foreground hover:text-primary min-h-[44px] flex items-center">Fleet</div>
             </Link>
             <Link href="/" data-testid="link-pricing-mobile">
-              <div className="block py-2 font-medium text-foreground hover:text-primary">Pricing</div>
+              <div className="block py-3 font-medium text-foreground hover:text-primary min-h-[44px] flex items-center">Pricing</div>
             </Link>
             <Link href="/" data-testid="link-about-mobile">
-              <div className="block py-2 font-medium text-foreground hover:text-primary">About</div>
+              <div className="block py-3 font-medium text-foreground hover:text-primary min-h-[44px] flex items-center">About</div>
             </Link>
             <Link href="/" data-testid="link-contact-mobile">
-              <div className="block py-2 font-medium text-foreground hover:text-primary">Contact</div>
+              <div className="block py-3 font-medium text-foreground hover:text-primary min-h-[44px] flex items-center">Contact</div>
             </Link>
-            <a href="tel:+13055551234" className="flex items-center gap-2 py-2 font-medium text-foreground" data-testid="link-phone-mobile">
+            <a href="tel:+13055551234" className="flex items-center gap-2 py-3 font-medium text-foreground min-h-[44px]" data-testid="link-phone-mobile">
               <Phone className="w-4 h-4" />
               (305) 555-1234
             </a>
-            <Button variant="default" className="w-full" data-testid="button-book-mobile">
+            <Button variant="default" className="w-full min-h-[48px]" data-testid="button-book-mobile">
               Book Now
             </Button>
           </div>
