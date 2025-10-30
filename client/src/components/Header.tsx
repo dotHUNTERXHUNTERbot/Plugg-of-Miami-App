@@ -26,11 +26,11 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
           <Link href="/">
-            <div className="flex items-center gap-3 cursor-pointer" data-testid="link-logo">
-              <img src={logoImage} alt="Pluggo of Miami" className="h-12 w-auto" />
+            <div className="flex items-center gap-2 md:gap-3 cursor-pointer" data-testid="link-logo">
+              <img src={logoImage} alt="Pluggo of Miami" className="h-10 md:h-12 w-auto" />
               <div className="flex flex-col leading-tight">
-                <div className="text-xl font-bold text-primary">PLUGGO</div>
-                <div className={`text-xs font-semibold tracking-wide ${isScrolled ? "text-muted-foreground" : "text-white/80"}`}>
+                <div className="text-lg md:text-xl font-bold text-primary">PLUGGO</div>
+                <div className={`text-[10px] md:text-xs font-semibold tracking-wide ${isScrolled ? "text-muted-foreground" : "text-white/80"}`}>
                   OF MIAMI
                 </div>
               </div>
@@ -60,12 +60,12 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a href="tel:+13055551234" className={`flex items-center gap-2 font-medium ${isScrolled ? "text-foreground" : "text-white"}`} data-testid="link-phone">
+          <div className="hidden md:flex items-center gap-3 lg:gap-4">
+            <a href="tel:+13055551234" className={`hidden lg:flex items-center gap-2 font-medium ${isScrolled ? "text-foreground" : "text-white"}`} data-testid="link-phone">
               <Phone className="w-4 h-4" />
               (305) 555-1234
             </a>
-            <Button variant="default" data-testid="button-book">
+            <Button variant="default" size="default" className="min-h-[44px]" data-testid="button-book">
               Book Now
             </Button>
           </div>

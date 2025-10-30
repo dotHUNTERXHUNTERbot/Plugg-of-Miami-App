@@ -26,18 +26,18 @@ export default function VehicleFleet() {
   }
 
   return (
-    <section id="fleet" className="py-20 bg-background" data-testid="section-fleet">
+    <section id="fleet" className="py-12 md:py-20 bg-background" data-testid="section-fleet">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold mb-6" data-testid="text-fleet-title">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6" data-testid="text-fleet-title">
             Premium Fleet
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-fleet-subtitle">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4" data-testid="text-fleet-subtitle">
             Drive the world's most prestigious vehicles through Miami's iconic streets
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {vehicles?.map((vehicle) => (
             <VehicleCard
               key={vehicle.id}

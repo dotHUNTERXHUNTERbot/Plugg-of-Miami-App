@@ -17,21 +17,21 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full pt-20 text-center">
-        <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight tracking-tight" 
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full pt-20 pb-12 md:pb-0 text-center">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-4 md:mb-6 leading-tight tracking-tight" 
             style={{ color: '#F5A623' }}
             data-testid="text-hero-title">
           Drive the Dream
         </h1>
-        <p className="text-xl md:text-2xl text-white mb-12 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
+        <p className="text-lg sm:text-xl md:text-2xl text-white mb-8 md:mb-12 max-w-3xl mx-auto px-4" data-testid="text-hero-subtitle">
           Exotic Car & Yacht Rentals in Miami
         </p>
         
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 px-4">
           <Button 
             variant="default" 
             size="lg" 
-            className="text-lg px-8"
+            className="w-full sm:w-auto text-base md:text-lg px-8 min-h-[48px]"
             onClick={scrollToFleet}
             data-testid="button-explore-fleet"
           >
@@ -40,7 +40,7 @@ export default function Hero() {
           <Button 
             variant="outline" 
             size="lg" 
-            className="text-lg px-8 bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+            className="w-full sm:w-auto text-base md:text-lg px-8 min-h-[48px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
             data-testid="button-contact"
           >
             Contact Us
