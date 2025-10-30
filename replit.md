@@ -1,0 +1,167 @@
+# Pluggo of Miami - Exotic Car & Yacht Rentals
+
+## Overview
+
+This is Pluggo of Miami, a luxury vehicle rental application featuring exotic cars and yachts. The application provides a streamlined booking experience with a visually-driven interface matching the vibrant Miami aesthetic. It emphasizes the brand's purple sunset gradient, gold accents, teal highlights, and mobile-first responsive design optimized for both Android and iOS devices.
+
+The tech stack consists of:
+- **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
+- **UI Framework**: Tailwind CSS with shadcn/ui component library (New York style)
+- **Backend**: Express.js server with TypeScript
+- **Database**: PostgreSQL via Drizzle ORM (with Neon serverless driver)
+- **State Management**: TanStack Query (React Query) for server state
+- **Forms**: React Hook Form with Zod validation
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Component Structure**
+- Single-page application with route-based code splitting
+- Component hierarchy: Pages → Feature Components → UI Components
+- Shared UI components from shadcn/ui library located in `client/src/components/ui/`
+- Custom feature components in `client/src/components/` (Header, Hero, VehicleFleet, Features, Stats, Footer)
+- Pages in `client/src/pages/` (Home, Booking, NotFound)
+
+**Routing Strategy**
+- Client-side routing using Wouter (lightweight alternative to React Router)
+- Routes defined in `App.tsx`: Home (`/`), Booking (`/booking`), and catch-all 404
+- URL query parameters for passing vehicle selection to booking page
+
+**State Management Approach**
+- Server state managed by TanStack Query with custom query client configuration
+- Query client configured for: no automatic refetching, infinite stale time, consistent API request handling
+- Local component state using React hooks (useState, useEffect)
+- Form state managed by React Hook Form
+
+**Styling System**
+- Tailwind CSS utility-first approach with custom configuration
+- Branded color scheme: Gold primary (#F5A623), Teal accent (#20D4C4), Purple-to-orange gradient hero
+- Design tokens defined via CSS variables for theming support (light/dark modes)
+- Custom utility classes: `hover-elevate`, `active-elevate-2` for interactive feedback with touch optimization
+- Responsive breakpoints: mobile-first design with sm, md, lg breakpoints
+- Typography: Inter for headings/UI, System UI stack for body text
+- Touch-optimized: 44px minimum tap targets, mobile-specific hover handling
+
+### Backend Architecture
+
+**Server Framework**
+- Express.js with TypeScript for type safety
+- Development server runs with tsx (TypeScript execution)
+- Production build uses esbuild for bundling
+- Custom middleware for request/response logging and JSON body parsing with raw body preservation
+
+**API Design Pattern**
+- RESTful API endpoints under `/api` prefix
+- Resource-based routing: `/api/vehicles`, `/api/bookings`
+- Standard HTTP methods: GET for reads, POST for writes
+- Consistent error handling with HTTP status codes and JSON error responses
+
+**Development vs Production**
+- Development: Vite dev server middleware integrated with Express for HMR
+- Production: Static files served from `dist/public` directory
+- Environment-based configuration via NODE_ENV variable
+
+### Data Storage
+
+**Database Choice: PostgreSQL**
+- Neon serverless PostgreSQL for cloud-native deployment
+- Connection pooling via @neondatabase/serverless driver
+- Database URL configured via environment variable
+
+**ORM: Drizzle**
+- Type-safe schema definitions in `shared/schema.ts`
+- Schema-first approach with automatic TypeScript type inference
+- Zod integration for runtime validation (insertVehicleSchema, insertBookingSchema)
+- Migration system via drizzle-kit (migrations stored in `./migrations`)
+
+**Schema Design**
+- **Vehicles Table**: Stores vehicle inventory with pricing, capacity, features
+  - UUID primary keys with auto-generation
+  - Numeric precision for pricing (10,2)
+  - Availability tracking via integer count
+- **Bookings Table**: Customer reservation records
+  - Foreign key reference to vehicles
+  - Timestamp fields for pickup/return dates
+  - Status field for booking lifecycle (default: "pending")
+  - Auto-generated creation timestamp
+
+**Storage Abstraction**
+- IStorage interface defines contract for data operations
+- MemStorage implementation for development (in-memory storage with pre-seeded vehicles)
+- Designed for easy swap to database-backed implementation
+- Initial vehicle data includes economy, SUV, and luxury categories
+
+### Mobile & PWA Support
+
+**Progressive Web App Configuration**
+- PWA manifest with app icons (192x192, 512x512) for Android and iOS
+- Installable on mobile home screens with native app-like experience
+- Theme color: Gold (#F5A623) matching brand identity
+- Viewport optimized for mobile devices with proper scaling
+- iOS-specific meta tags for web app capabilities and status bar styling
+
+**Mobile Optimizations**
+- Touch-friendly interactions: 44px minimum tap targets (accessibility compliant)
+- Mobile-specific CSS: Touch hover states disabled, active states enabled
+- Responsive typography: Scales from mobile (text-base) to desktop (text-xl)
+- Adaptive layout: Single column on mobile, grid layouts on tablet/desktop
+- Mobile menu with proper tap target sizes
+- Form inputs optimized for mobile keyboards
+
+### Authentication & Authorization
+
+**Current State**: No authentication implemented
+- Application allows anonymous vehicle browsing and booking submissions
+- Customer information collected via booking form (name, email, phone)
+- Booking system replaces Stripe payment processing (form submission only)
+
+**Future Consideration**
+- User accounts and session management would require:
+  - Session store (connect-pg-simple already included for PostgreSQL sessions)
+  - User table in database schema
+  - Authentication middleware on protected routes
+
+### External Dependencies
+
+**Payment Processing**
+- Stripe integration prepared (@stripe/stripe-js, @stripe/react-stripe-js packages installed)
+- No active payment flow implemented yet
+- Likely intended for collecting deposits and rental payments
+
+**UI Component Library**
+- Radix UI primitives for accessible, unstyled component foundations
+- 25+ Radix UI packages for comprehensive UI patterns
+- shadcn/ui configuration for consistent styling across Radix components
+
+**Form Handling**
+- React Hook Form for performant form state management
+- @hookform/resolvers for Zod schema validation integration
+- Used in booking form for customer information collection
+
+**Date Handling**
+- date-fns library for date manipulation and formatting
+- Used for pickup/return date calculations in bookings
+
+**Build Tools**
+- Vite for fast development and optimized production builds
+- esbuild for server-side bundling (faster than webpack)
+- Replit-specific plugins for development experience (@replit/vite-plugin-*)
+
+**Image Assets**
+- Vehicle images from Unsplash CDN (auto-optimized via URL parameters)
+- Local logo asset stored in `attached_assets/` directory
+- PWA icons (192x192, 512x512) for mobile installation
+
+**PWA Support**
+- Progressive Web App manifest configured for installable experience
+- Service worker capability (manifest.json defines standalone display mode)
+- iOS-specific meta tags for native-like appearance
+
+**Typography Resources**
+- Google Fonts integration for custom font families (Architects Daughter, DM Sans, Fira Code, Geist Mono)
+- Fallback to system fonts for performance
