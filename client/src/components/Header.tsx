@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Phone, Menu, X } from "lucide-react";
+import logoImage from "@assets/IMG_20251030_112532_1761837936172.jpg";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,10 +26,13 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
           <Link href="/">
-            <div className="flex items-center gap-2 cursor-pointer" data-testid="link-logo">
-              <div className="text-2xl font-bold text-primary">Miami</div>
-              <div className={`text-2xl font-bold ${isScrolled ? "text-foreground" : "text-white"}`}>
-                Luxury Rentals
+            <div className="flex items-center gap-3 cursor-pointer" data-testid="link-logo">
+              <img src={logoImage} alt="Pluggo of Miami" className="h-12 w-auto" />
+              <div className="flex flex-col leading-tight">
+                <div className="text-xl font-bold text-primary">PLUGGO</div>
+                <div className={`text-xs font-semibold tracking-wide ${isScrolled ? "text-muted-foreground" : "text-white/80"}`}>
+                  OF MIAMI
+                </div>
               </div>
             </div>
           </Link>

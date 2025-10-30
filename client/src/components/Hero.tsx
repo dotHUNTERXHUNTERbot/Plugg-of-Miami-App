@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/generated_images/Miami_luxury_car_hero_c9fe0b62.png";
 
 export default function Hero() {
   const scrollToFleet = () => {
@@ -10,20 +9,22 @@ export default function Hero() {
   return (
     <div className="relative min-h-screen flex items-center justify-center" data-testid="hero-section">
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url(${heroImage})`,
+          background: 'linear-gradient(180deg, #6B46C1 0%, #9333EA 25%, #DB2777 50%, #DC2626 75%, #F97316 100%)',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+        <div className="absolute inset-0 bg-black/40" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full pt-20 text-center">
-        <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight tracking-tight" data-testid="text-hero-title">
+        <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight tracking-tight" 
+            style={{ color: '#F5A623' }}
+            data-testid="text-hero-title">
           Drive the Dream
         </h1>
-        <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
-          Experience Miami in ultimate luxury with our premium fleet
+        <p className="text-xl md:text-2xl text-white mb-12 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
+          Exotic Car & Yacht Rentals in Miami
         </p>
         
         <div className="flex flex-wrap items-center justify-center gap-4">

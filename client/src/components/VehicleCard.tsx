@@ -32,9 +32,9 @@ export default function VehicleCard({
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           data-testid={`img-vehicle-${id}`}
         />
-        <div className="absolute top-4 right-4 bg-background/95 backdrop-blur-sm px-4 py-2 rounded-md">
+        <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-md">
           <div className="text-2xl font-bold text-primary" data-testid={`text-price-${id}`}>
-            ${price}/day
+            ${price}<span className="text-base text-white/80">/day</span>
           </div>
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function VehicleCard({
         <h3 className="text-2xl font-bold mb-2" data-testid={`text-vehicle-name-${id}`}>
           {name}
         </h3>
-        <p className="text-sm text-muted-foreground mb-6" data-testid={`text-deposit-${id}`}>
+        <p className="text-sm text-accent font-medium mb-6" data-testid={`text-deposit-${id}`}>
           ${deposit} deposit
         </p>
         <Button 
