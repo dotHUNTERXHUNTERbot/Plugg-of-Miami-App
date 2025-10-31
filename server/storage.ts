@@ -1,8 +1,12 @@
-import { type Vehicle, type InsertVehicle, type Booking, type InsertBooking, vehicles, bookings } from "@shared/schema";
+import { type Vehicle, type InsertVehicle, type Booking, type InsertBooking, type User, type UpsertUser, vehicles, bookings, users } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, gte, lte, ne } from "drizzle-orm";
 
 export interface IStorage {
+  // User operations (required for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
   // Vehicle operations
   getAllVehicles(): Promise<Vehicle[]>;
   getVehicleById(id: string): Promise<Vehicle | undefined>;
@@ -17,6 +21,28 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  // User operations (required for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Vehicle operations
   async getAllVehicles(): Promise<Vehicle[]> {
     return await db.select().from(vehicles);
   }
