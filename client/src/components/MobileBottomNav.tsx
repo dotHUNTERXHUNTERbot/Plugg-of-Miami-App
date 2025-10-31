@@ -1,4 +1,4 @@
-import { Home, Car, Phone, Menu } from "lucide-react";
+import { Home, Car, MessageCircle, Menu } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -10,10 +10,18 @@ export default function MobileBottomNav() {
     section?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleWhatsApp = () => {
+    window.open("https://wa.me/15618736288?text=Hi!%20I'm%20interested%20in%20renting%20a%20luxury%20vehicle", '_blank');
+  };
+
+  const handleSMS = () => {
+    window.open("sms:+15618736288?body=Hi!%20I'm%20interested%20in%20your%20luxury%20rentals", '_blank');
+  };
+
   const navItems = [
     { icon: Home, label: "Home", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { icon: Car, label: "Fleet", action: () => scrollToSection("fleet") },
-    { icon: Phone, label: "Contact", href: "tel:+15618736288" },
+    { icon: MessageCircle, label: "WhatsApp", action: handleWhatsApp },
     { icon: Menu, label: "Menu", action: () => scrollToSection("footer") },
   ];
 
@@ -24,23 +32,6 @@ export default function MobileBottomNav() {
       <div className="flex items-center justify-around p-2">
         {navItems.map((item, index) => {
           const Icon = item.icon;
-          
-          if (item.href) {
-            return (
-              <Button
-                key={index}
-                variant="ghost"
-                asChild
-                className="flex-1 flex-col min-h-[44px] h-auto py-2"
-                data-testid={`nav-${item.label.toLowerCase()}`}
-              >
-                <a href={item.href} aria-label={item.label}>
-                  <Icon className="w-5 h-5 mb-1" aria-hidden="true" />
-                  <span className="text-xs">{item.label}</span>
-                </a>
-              </Button>
-            );
-          }
           
           return (
             <Button

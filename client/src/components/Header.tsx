@@ -68,7 +68,7 @@ export default function Header() {
               <Phone className="w-4 h-4" />
               (305) 555-1234
             </a>
-            <Button variant="default" className="w-full min-h-[48px]" data-testid="button-book-mobile">
+            <Button variant="default" className="w-full min-h-[48px] rounded-full border-0" data-testid="button-book-mobile">
               Book Now
             </Button>
           </div>

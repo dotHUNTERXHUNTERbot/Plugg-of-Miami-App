@@ -31,16 +31,16 @@ export default function Hero() {
           <Button 
             variant="default" 
             size="lg" 
-            className="w-full text-base px-8 min-h-[48px]"
+            className="w-full text-base px-8 min-h-[48px] rounded-full border-0 shadow-lg"
             onClick={scrollToFleet}
             data-testid="button-explore-fleet"
           >
             Explore Fleet
           </Button>
           <Button 
-            variant="outline" 
+            variant="ghost" 
             size="lg" 
-            className="w-full text-base px-8 min-h-[48px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+            className="w-full text-base px-8 min-h-[48px] rounded-full bg-white/15 backdrop-blur-md border-0 text-white hover:bg-white/25 shadow-none"
             data-testid="button-contact"
           >
             Contact Us

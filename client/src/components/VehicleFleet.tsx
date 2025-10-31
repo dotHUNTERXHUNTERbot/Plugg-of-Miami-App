@@ -35,6 +35,11 @@ export default function VehicleFleet() {
     ? vehicles?.filter((v) => v.category === selectedCategory)
     : vehicles;
 
+  const vehicleCounts = categories.reduce((acc, category) => {
+    acc[category] = vehicles?.filter((v) => v.category === category).length || 0;
+    return acc;
+  }, {} as Record<string, number>);
+
   return (
     <section id="fleet" className="py-12 bg-background" data-testid="section-fleet">
       <div className="max-w-7xl mx-auto px-4">
@@ -51,6 +56,8 @@ export default function VehicleFleet() {
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
+          vehicleCounts={vehicleCounts}
+          totalCount={vehicles?.length || 0}
         />
 
         <div className="grid grid-cols-1 gap-6">

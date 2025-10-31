@@ -154,7 +154,7 @@ export default function Booking() {
         <Button
           variant="ghost"
           onClick={() => setLocation("/")}
-          className="mb-6 min-h-[44px]"
+          className="mb-6 min-h-[44px] rounded-full border-0"
           data-testid="button-back"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
@@ -326,7 +326,7 @@ export default function Booking() {
             <Button
               type="submit"
               size="lg"
-              className="w-full text-base min-h-[52px]"
+              className="w-full text-base min-h-[52px] rounded-full border-0 shadow-lg"
               disabled={bookingMutation.isPending}
               data-testid="button-submit"
             >
