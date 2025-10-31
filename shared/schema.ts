@@ -60,7 +60,8 @@ export const jetskis = pgTable("jetskis", {
 
 export const bookings = pgTable("bookings", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  vehicleId: varchar("vehicle_id").notNull().references(() => vehicles.id),
+  rentalType: text("rental_type").notNull(),
+  rentalItemId: varchar("rental_item_id").notNull(),
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
   customerPhone: text("customer_phone").notNull(),
@@ -90,6 +91,8 @@ export const insertBookingSchema = createInsertSchema(bookings).omit({
   createdAt: true,
   status: true,
 }).extend({
+  rentalType: z.string(),
+  rentalItemId: z.string(),
   pickupDate: z.string(),
   returnDate: z.string(),
   additionalRequests: z.string().optional(),

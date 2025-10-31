@@ -52,6 +52,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get all yachts
+  app.get("/api/yachts", async (_req, res) => {
+    try {
+      const yachts = await storage.getAllYachts();
+      res.json(yachts);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching yachts: " + error.message });
+    }
+  });
+
+  // Get yacht by ID
+  app.get("/api/yachts/:id", async (req, res) => {
+    try {
+      const yacht = await storage.getYachtById(req.params.id);
+      if (!yacht) {
+        return res.status(404).json({ message: "Yacht not found" });
+      }
+      res.json(yacht);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching yacht: " + error.message });
+    }
+  });
+
+  // Get all jetskis
+  app.get("/api/jetskis", async (_req, res) => {
+    try {
+      const jetskis = await storage.getAllJetskis();
+      res.json(jetskis);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching jetskis: " + error.message });
+    }
+  });
+
+  // Get jetski by ID
+  app.get("/api/jetskis/:id", async (req, res) => {
+    try {
+      const jetski = await storage.getJetskiById(req.params.id);
+      if (!jetski) {
+        return res.status(404).json({ message: "Jetski not found" });
+      }
+      res.json(jetski);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching jetski: " + error.message });
+    }
+  });
+
   // Create a booking
   app.post("/api/bookings", async (req, res) => {
     try {

@@ -1,5 +1,7 @@
 import {
   type Vehicle, type InsertVehicle,
+  type Yacht, type InsertYacht,
+  type Jetski, type InsertJetski,
   type Booking, type InsertBooking,
   type User, type UpsertUser,
   type UserLocation, type InsertUserLocation,
@@ -7,7 +9,7 @@ import {
   type ChatMessage, type InsertChatMessage,
   type MeetupProposal, type InsertMeetupProposal,
   type VehicleRecommendation, type InsertVehicleRecommendation,
-  vehicles, bookings, users, userLocations, userPrivacySettings, chatMessages, meetupProposals, vehicleRecommendations
+  vehicles, yachts, jetskis, bookings, users, userLocations, userPrivacySettings, chatMessages, meetupProposals, vehicleRecommendations
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, gte, lte, ne, or, desc, sql } from "drizzle-orm";
@@ -23,11 +25,19 @@ export interface IStorage {
   getVehiclesByCategory(category: string): Promise<Vehicle[]>;
   createVehicle(vehicle: InsertVehicle): Promise<Vehicle>;
   
+  // Yacht operations
+  getAllYachts(): Promise<Yacht[]>;
+  getYachtById(id: string): Promise<Yacht | undefined>;
+  
+  // Jetski operations
+  getAllJetskis(): Promise<Jetski[]>;
+  getJetskiById(id: string): Promise<Jetski | undefined>;
+  
   // Booking operations
   createBooking(booking: InsertBooking): Promise<Booking>;
   getBookingById(id: string): Promise<Booking | undefined>;
   updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
-  getBookingsByDateRange(vehicleId: string, startDate: Date, endDate: Date): Promise<Booking[]>;
+  getBookingsByDateRange(rentalItemId: string, startDate: Date, endDate: Date): Promise<Booking[]>;
   
   // Location operations
   upsertUserLocation(location: InsertUserLocation): Promise<UserLocation>;
@@ -96,6 +106,26 @@ export class DatabaseStorage implements IStorage {
     return vehicle;
   }
 
+  // Yacht operations
+  async getAllYachts(): Promise<Yacht[]> {
+    return await db.select().from(yachts);
+  }
+
+  async getYachtById(id: string): Promise<Yacht | undefined> {
+    const [yacht] = await db.select().from(yachts).where(eq(yachts.id, id));
+    return yacht || undefined;
+  }
+
+  // Jetski operations
+  async getAllJetskis(): Promise<Jetski[]> {
+    return await db.select().from(jetskis);
+  }
+
+  async getJetskiById(id: string): Promise<Jetski | undefined> {
+    const [jetski] = await db.select().from(jetskis).where(eq(jetskis.id, id));
+    return jetski || undefined;
+  }
+
   async createBooking(insertBooking: InsertBooking): Promise<Booking> {
     const [booking] = await db
       .insert(bookings)
@@ -123,7 +153,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getBookingsByDateRange(
-    vehicleId: string,
+    rentalItemId: string,
     startDate: Date,
     endDate: Date
   ): Promise<Booking[]> {
@@ -132,7 +162,7 @@ export class DatabaseStorage implements IStorage {
       .from(bookings)
       .where(
         and(
-          eq(bookings.vehicleId, vehicleId),
+          eq(bookings.rentalItemId, rentalItemId),
           ne(bookings.status, "cancelled"),
           gte(bookings.returnDate, startDate),
           lte(bookings.pickupDate, endDate)
