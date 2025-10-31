@@ -85,7 +85,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `${v.name} (${v.category}) - $${v.pricePerDay}/day`
       ).join('\n');
       
-      const systemPrompt = `You are a helpful AI assistant for Pluggo of Miami, a luxury vehicle rental service. 
+      const systemPrompt = `You are a helpful AI assistant for Plugg of Miami, a luxury vehicle rental service. 
       
 Our fleet includes:
 ${fleetContext}

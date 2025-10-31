@@ -29,7 +29,7 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold mb-6" data-testid="text-features-title">
-            Why Choose Pluggo of Miami
+            Why Choose Plugg of Miami
           </h2>
           <p className="text-base text-muted-foreground max-w-3xl mx-auto" data-testid="text-features-subtitle">
             Experience unmatched luxury and service in Miami's premier rental destination

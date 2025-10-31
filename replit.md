@@ -1,8 +1,8 @@
-# Pluggo of Miami - Exotic Car & Yacht Rentals
+# Plugg of Miami - Exotic Car & Yacht Rentals
 
 ## Overview
 
-This is Pluggo of Miami, a mobile-only luxury vehicle rental application featuring exotic cars. The application provides a streamlined booking experience with AI-responsive features for maximum customer efficiency. All backend data is persisted to a PostgreSQL cloud database.
+This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars. The application provides a streamlined booking experience with AI-responsive features for maximum customer efficiency. All backend data is persisted to a PostgreSQL cloud database.
 
 **Recent Updates (October 2025)**:
 - ✅ Migrated to PostgreSQL cloud database with all 12 vehicles seeded
@@ -189,7 +189,7 @@ Preferred communication style: Simple, everyday language.
 - Vehicle images from pluggofmiami.com CDN (actual fleet photos)
 - Local logo asset stored in `attached_assets/` directory
 - PWA icons (192x192, 512x512) for mobile installation
-- All 12 vehicles use real images from the Pluggo of Miami website
+- All 12 vehicles use real images from the Plugg of Miami website
 
 **PWA Support**
 - Progressive Web App manifest configured for installable experience

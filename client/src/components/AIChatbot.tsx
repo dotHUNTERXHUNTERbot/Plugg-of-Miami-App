@@ -14,7 +14,7 @@ export default function AIChatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! I'm your Pluggo of Miami assistant. I can help you find the perfect luxury vehicle, answer pricing questions, or assist with booking. What can I help you with today?",
+      content: "Hi! I'm your Plugg of Miami assistant. I can help you find the perfect luxury vehicle, answer pricing questions, or assist with booking. What can I help you with today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -89,7 +89,7 @@ export default function AIChatbot() {
         <div className="flex items-center gap-2">
           <MessageCircle className="w-5 h-5 text-primary-foreground" />
           <div>
-            <h3 className="font-bold text-primary-foreground">Pluggo Assistant</h3>
+            <h3 className="font-bold text-primary-foreground">Plugg Assistant</h3>
             <p className="text-xs text-primary-foreground/80">AI-powered help</p>
           </div>
         </div>
