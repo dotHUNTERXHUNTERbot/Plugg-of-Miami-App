@@ -24,16 +24,31 @@ export default function Booking() {
   
   // Get vehicle ID from URL
   const vehicleId = new URLSearchParams(window.location.search).get("vehicle");
+
+  // Smart defaults: tomorrow for pickup, +3 days for return
+  const getSmartDefaults = () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const returnDate = new Date();
+    returnDate.setDate(returnDate.getDate() + 4);
+    
+    return {
+      pickupDate: tomorrow.toISOString().split('T')[0],
+      returnDate: returnDate.toISOString().split('T')[0],
+    };
+  };
+
+  const smartDefaults = getSmartDefaults();
   
   const [formData, setFormData] = useState({
     customerName: "",
     customerEmail: "",
     customerPhone: "",
-    pickupDate: "",
+    pickupDate: smartDefaults.pickupDate,
     pickupTime: "10:00",
-    returnDate: "",
+    returnDate: smartDefaults.returnDate,
     returnTime: "10:00",
-    pickupLocation: "",
+    pickupLocation: "Miami International Airport",
     additionalRequests: "",
   });
 
@@ -123,6 +138,38 @@ export default function Booking() {
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  // Calculate rental duration and total price
+  const calculatePrice = () => {
+    if (!formData.pickupDate || !formData.returnDate || !vehicle) {
+      return { days: 0, total: 0 };
+    }
+    
+    const pickupDateTime = new Date(`${formData.pickupDate}T${formData.pickupTime}:00`);
+    const returnDateTime = new Date(`${formData.returnDate}T${formData.returnTime}:00`);
+    
+    const days = Math.max(1, Math.ceil(
+      (returnDateTime.getTime() - pickupDateTime.getTime()) / (1000 * 60 * 60 * 24)
+    ));
+    
+    const dailyRate = parseFloat(vehicle.pricePerDay || "0");
+    const total = dailyRate * days;
+    
+    return { days, total };
+  };
+
+  const priceInfo = calculatePrice();
+
+  const commonLocations = [
+    "Miami International Airport",
+    "Fort Lauderdale Airport",
+    "South Beach",
+    "Brickell",
+    "Downtown Miami",
+    "Miami Beach",
+    "Wynwood",
+    "Coral Gables",
+  ];
 
   if (vehicleLoading) {
     return (
@@ -240,9 +287,15 @@ export default function Booking() {
                   placeholder="Hotel, Airport, or Address"
                   value={formData.pickupLocation}
                   onChange={handleChange}
+                  list="locations"
                   required
                   data-testid="input-location"
                 />
+                <datalist id="locations">
+                  {commonLocations.map((loc) => (
+                    <option key={loc} value={loc} />
+                  ))}
+                </datalist>
               </div>
 
               <div>
@@ -307,6 +360,31 @@ export default function Booking() {
                 />
               </div>
             </div>
+
+            {/* Real-time Price Calculator */}
+            {priceInfo.days > 0 && (
+              <div className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg p-4 space-y-2" data-testid="price-calculator">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Rental Duration</span>
+                  <span className="font-semibold">{priceInfo.days} {priceInfo.days === 1 ? 'day' : 'days'}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Daily Rate</span>
+                  <span className="font-semibold">${vehicle.pricePerDay}</span>
+                </div>
+                <div className="border-t border-primary/20 pt-2 mt-2">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold">Estimated Total</span>
+                    <span className="text-2xl font-bold text-primary" data-testid="text-total-price">
+                      ${priceInfo.total.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">
+                  *Final price confirmed upon reservation approval
+                </p>
+              </div>
+            )}
 
             <div>
               <label htmlFor="additionalRequests" className="block text-sm font-medium mb-2">
