@@ -16,6 +16,7 @@ This is Plugg of Miami, a mobile-only luxury vehicle rental application featurin
 - ✅ Real-time price calculator in booking form
 - ✅ Smart sorting (Popular, Price Low-High, Price High-Low)
 - ✅ AI chatbot assistant to help customers navigate the app
+- ✅ **Replit Auth login system** - Beautiful landing page for logged-out users, secure authentication with email/password and social logins (Google, GitHub, Apple), user database with sessions
 
 The tech stack consists of:
 - **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
@@ -148,16 +149,24 @@ Preferred communication style: Simple, everyday language.
 
 ### Authentication & Authorization
 
-**Current State**: No authentication implemented
-- Application allows anonymous vehicle browsing and booking submissions
-- Customer information collected via booking form (name, email, phone)
-- Booking system replaces Stripe payment processing (form submission only)
-
-**Future Consideration**
-- User accounts and session management would require:
-  - Session store (connect-pg-simple already included for PostgreSQL sessions)
-  - User table in database schema
-  - Authentication middleware on protected routes
+**Current State**: Replit Auth implemented (October 2025)
+- **Landing Page First**: Unauthenticated users see a beautiful landing page with login button as the first thing when opening the app
+- **Replit Auth Integration**: Secure OpenID Connect authentication supporting:
+  - Email & Password login
+  - Google Sign-In
+  - GitHub Sign-In
+  - Apple Sign-In
+  - Other OAuth providers
+- **User Database**: PostgreSQL tables for users and sessions
+  - `users` table: Stores id, email, firstName, lastName, profileImageUrl, timestamps
+  - `sessions` table: Stores session data with automatic expiration (7 day TTL)
+- **Session Management**: 
+  - PostgreSQL-backed sessions via connect-pg-simple
+  - HTTP-only cookies with environment-based security (secure in production only)
+  - Automatic token refresh for expired sessions
+- **Protected Routes**: Main app (vehicle fleet, booking, chatbot) only accessible after login
+- **Middleware**: `isAuthenticated` middleware protects API endpoints
+- **Frontend Auth State**: `useAuth` hook provides authentication status and user data
 
 ### External Dependencies
 
