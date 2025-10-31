@@ -2,22 +2,18 @@
 
 ## Overview
 
-This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars. The application provides a streamlined booking experience with AI-responsive features for maximum customer efficiency. All backend data is persisted to a PostgreSQL cloud database.
+This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity. All backend data is persisted to a PostgreSQL cloud database.
 
 **Recent Updates (October 2025)**:
-- ✅ Migrated to PostgreSQL cloud database with all 12 vehicles seeded
-- ✅ Flush/seamless UI design with rounded-full buttons and minimal borders
-- ✅ Vehicle count badges on category filters
-- ✅ WhatsApp instant contact buttons on vehicle cards
-- ✅ Quick Booking slide-up panel in bottom navigation
-- ✅ Quick quote calculator showing 1-day, 3-day, and week prices
-- ✅ Smart form defaults (tomorrow pickup, +3 days return)
-- ✅ Location autocomplete for common Miami pickup spots
-- ✅ Real-time price calculator in booking form
-- ✅ Smart sorting (Popular, Price Low-High, Price High-Low)
-- ✅ AI chatbot assistant to help customers navigate the app
-- ✅ **Replit Auth login system** - Beautiful landing page for logged-out users, secure authentication with email/password and social logins (Google, GitHub, Apple), user database with sessions
-- ✅ **Social Networking Feature** - Real-time location sharing on interactive map, peer-to-peer chat, meetup coordination, vehicle recommendations, privacy controls with session-authenticated WebSocket connections
+- ✅ **Complete Application Rebuild**: Removed social networking features, focused on core rental booking experience
+- ✅ **Purple & Gold Theme**: Comprehensive brand identity with purple primary (HSL 267, 75%, 55%) and gold secondary (HSL 45, 95%, 60%) throughout all pages and components
+- ✅ **Database**: PostgreSQL with vehicles (12 exotic cars), yachts (5 with tiered pricing), jetskis (hourly rentals), polymorphic bookings table
+- ✅ **Splash Screen**: Animated logo intro with purple/gold gradient background
+- ✅ **Replit Auth**: Login page with sign up and password recovery (OAuth integration ready)
+- ✅ **Three Rental Categories**: Separate pages for vehicles, yachts, and jetskis with category-specific pricing displays
+- ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
+- ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, Jetskis, and Book tabs
+- ✅ **Mobile-First Design**: Touch-optimized UI with 44px minimum tap targets and mobile-specific interactions
 
 The tech stack consists of:
 - **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
