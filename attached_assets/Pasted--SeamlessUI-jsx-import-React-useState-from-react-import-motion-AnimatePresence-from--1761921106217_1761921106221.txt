@@ -1,0 +1,299 @@
+// SeamlessUI.jsx
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { BellIcon, Cog6ToothIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+
+/*
+  Requirements to run:
+  - Tailwind CSS configured in your project.
+  - framer-motion installed: npm i framer-motion
+  - heroicons (optional): npm i @heroicons/react
+
+  Put this file in your React project and render <SeamlessUI /> in App.jsx.
+*/
+
+const features = [
+  { title: "Real-time analytics", desc: "Live updates with smooth transitions and lightweight charts." },
+  { title: "Unified inbox", desc: "All messages, notifications and tasks in one place." },
+  { title: "Customizable themes", desc: "Switch between modes, tweak components, and save presets." },
+];
+
+export default function SeamlessUI() {
+  const [openSidebar, setOpenSidebar] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [theme, setTheme] = useState("auto");
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-slate-900 to-slate-800 text-slate-100 antialiased">
+      {/* Top nav */}
+      <header className="sticky top-0 z-40 backdrop-blur-sm bg-black/25 border-b border-white/6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-3">
+              <button
+                className="p-2 rounded-md hover:bg-white/6 md:hidden"
+                onClick={() => setOpenSidebar(!openSidebar)}
+                aria-label="Toggle menu"
+              >
+                {openSidebar ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
+              </button>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center font-bold text-slate-900 shadow-md">
+                  SB
+                </div>
+                <div className="leading-tight">
+                  <div className="font-semibold">SeamlessBase</div>
+                  <div className="text-xs text-slate-400">Smooth UI kit</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden md:flex items-center gap-4">
+              <button className="p-2 rounded-full hover:bg-white/6">
+                <BellIcon className="w-5 h-5" />
+              </button>
+
+              <button
+                onClick={() => setShowSettings(true)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/6 hover:bg-white/8"
+              >
+                <Cog6ToothIcon className="w-4 h-4" />
+                <span className="text-sm">Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-12 gap-6">
+          {/* Sidebar */}
+          <aside className={`col-span-12 md:col-span-3 lg:col-span-2`}>
+            <AnimatePresence>
+              {(openSidebar || window.innerWidth >= 768) && (
+                <motion.div
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="sticky top-20 bg-white/3 p-4 rounded-2xl border border-white/6 shadow-sm"
+                >
+                  <nav className="flex flex-col gap-2">
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Overview</a>
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Analytics</a>
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Inbox</a>
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Projects</a>
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Integrations</a>
+                    <a className="px-3 py-2 rounded-lg hover:bg-white/6">Help</a>
+                  </nav>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </aside>
+
+          {/* Main content */}
+          <section className="col-span-12 md:col-span-9 lg:col-span-7">
+            <motion.div
+              initial={{ y: 8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.35 }}
+              className="bg-gradient-to-b from-white/3 to-white/2 border border-white/6 p-6 rounded-2xl backdrop-blur-sm shadow-lg"
+            >
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                  <h1 className="text-3xl font-extrabold">Create delightful experiences</h1>
+                  <p className="mt-1 text-slate-300 max-w-xl">
+                    A seamless UI pattern with fluid motion and clear hierarchy — ready for your app or landing page.
+                  </p>
+                </div>
+
+                <div className="flex gap-3">
+                  <button className="px-4 py-2 rounded-lg bg-amber-400 text-slate-900 font-semibold hover:brightness-95 shadow-sm">
+                    Get started
+                  </button>
+                  <button className="px-4 py-2 rounded-lg border border-white/6 hover:bg-white/6">
+                    Learn more
+                  </button>
+                </div>
+              </div>
+
+              {/* Hero stats */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <StatCard label="Active users" value="12.4k" />
+                <StatCard label="Uptime" value="99.99%" />
+                <StatCard label="Latency" value="78ms" />
+              </div>
+
+              {/* Feature list */}
+              <div className="mt-6">
+                <h3 className="text-lg font-bold">Highlights</h3>
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {features.map((f) => (
+                    <motion.div
+                      key={f.title}
+                      whileHover={{ y: -6 }}
+                      className="p-4 rounded-xl bg-black/20 border border-white/5"
+                    >
+                      <div className="font-semibold">{f.title}</div>
+                      <p className="mt-1 text-sm text-slate-300">{f.desc}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Content cards */}
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <h4 className="font-bold">Live feed</h4>
+                <p className="mt-2 text-slate-300">Compact activity log with incremental loading and gentle animation.</p>
+                <div className="mt-4 space-y-3">
+                  <ActivityRow title="New user signup" meta="2m ago" />
+                  <ActivityRow title="Payment processed" meta="12m ago" />
+                  <ActivityRow title="Backup completed" meta="1h ago" />
+                </div>
+              </Card>
+
+              <Card>
+                <h4 className="font-bold">Quick actions</h4>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <button className="px-3 py-2 rounded-lg bg-white/6">Invite</button>
+                  <button className="px-3 py-2 rounded-lg bg-white/6">Export</button>
+                  <button className="px-3 py-2 rounded-lg bg-white/6">New Project</button>
+                </div>
+              </Card>
+            </div>
+          </section>
+
+          {/* Right column / widgets */}
+          <aside className="col-span-12 lg:col-span-3">
+            <div className="sticky top-20 space-y-4">
+              <Card>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-400">Profile</div>
+                    <div className="font-semibold">Munzer Ahmed</div>
+                  </div>
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center font-bold text-slate-900">
+                    MA
+                  </div>
+                </div>
+              </Card>
+
+              <Card>
+                <div className="text-sm text-slate-400">Mini chart</div>
+                <div className="mt-3 h-24 rounded-md bg-gradient-to-b from-white/4 to-white/2 flex items-center justify-center">
+                  <span className="text-slate-400">[chart placeholder]</span>
+                </div>
+              </Card>
+
+              <Card>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-400">Theme</div>
+                    <div className="font-medium capitalize">{theme}</div>
+                  </div>
+                  <div>
+                    <select
+                      value={theme}
+                      onChange={(e) => setTheme(e.target.value)}
+                      className="bg-transparent border border-white/6 rounded-md px-2 py-1"
+                    >
+                      <option value="auto">Auto</option>
+                      <option value="dark">Dark</option>
+                      <option value="light">Light</option>
+                    </select>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      {/* Settings modal */}
+      <AnimatePresence>
+        {showSettings && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center"
+          >
+            <div className="absolute inset-0 bg-black/60" onClick={() => setShowSettings(false)} />
+            <motion.div
+              initial={{ y: 16, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 12, opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="relative bg-gradient-to-b from-white/4 to-white/2 border border-white/6 p-6 rounded-2xl w-full max-w-md z-50"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-bold">Settings</h3>
+                <button onClick={() => setShowSettings(false)} className="p-2 rounded-md hover:bg-white/6">
+                  Close
+                </button>
+              </div>
+
+              <div className="mt-4 space-y-3">
+                <label className="block">
+                  <div className="text-sm text-slate-300 mb-1">Notification frequency</div>
+                  <select className="w-full rounded-md px-3 py-2 bg-transparent border border-white/6">
+                    <option>Immediate</option>
+                    <option>Hourly</option>
+                    <option>Daily</option>
+                  </select>
+                </label>
+
+                <label className="block">
+                  <div className="text-sm text-slate-300 mb-1">Compact mode</div>
+                  <div className="flex gap-3">
+                    <button className="px-3 py-2 rounded-md border border-white/6">Off</button>
+                    <button className="px-3 py-2 rounded-md border border-white/6">On</button>
+                  </div>
+                </label>
+
+                <div className="flex justify-end gap-2 mt-4">
+                  <button
+                    onClick={() => setShowSettings(false)}
+                    className="px-4 py-2 rounded-md border border-white/6"
+                  >
+                    Cancel
+                  </button>
+                  <button className="px-4 py-2 rounded-md bg-amber-400 text-slate-900 font-semibold">Save</button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* --- Small UI primitives --- */
+
+function StatCard({ label, value }) {
+  return (
+    <div className="p-3 rounded-xl bg-black/15 border border-white/5">
+      <div className="text-sm text-slate-400">{label}</div>
+      <div className="text-xl font-bold">{value}</div>
+    </div>
+  );
+}
+
+function Card({ children }) {
+  return <div className="p-4 rounded-xl bg-white/3 border border-white/5">{children}</div>;
+}
+
+function ActivityRow({ title, meta }) {
+  return (
+    <div className="flex items-center justify-between">
+      <div>
+        <div className="font-medium">{title}</div>
+        <div className="text-xs text-slate-400">{meta}</div>
+      </div>
+      <div className="text-xs text-slate-400">OK</div>
+    </div>
+  );
+}
