@@ -1,9 +1,17 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertBookingSchema } from "@shared/schema";
+import { 
+  insertBookingSchema, 
+  insertUserLocationSchema, 
+  insertPrivacySettingsSchema, 
+  insertChatMessageSchema, 
+  insertMeetupProposalSchema, 
+  insertVehicleRecommendationSchema 
+} from "@shared/schema";
 import { z } from "zod";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupWebSocket } from "./websocket";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication middleware
@@ -154,7 +162,230 @@ Location: Miami, Florida`;
     }
   });
 
+  // Location routes
+  app.post("/api/location/update", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const locationData = insertUserLocationSchema.parse({
+        ...req.body,
+        userId
+      });
+      const location = await storage.upsertUserLocation(locationData);
+      res.json(location);
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid location data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error updating location: " + error.message });
+    }
+  });
+
+  app.get("/api/location/nearby", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const userLocation = await storage.getUserLocation(userId);
+      
+      if (!userLocation) {
+        return res.status(404).json({ message: "User location not found" });
+      }
+
+      const radiusMeters = parseInt(req.query.radius as string) || 5000;
+      const nearbyUsers = await storage.getNearbyUsers(
+        userLocation.latitude,
+        userLocation.longitude,
+        radiusMeters,
+        userId
+      );
+      
+      res.json(nearbyUsers);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching nearby users: " + error.message });
+    }
+  });
+
+  app.put("/api/location/visibility", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { status } = req.body;
+      
+      if (!status || !["online", "invisible", "offline"].includes(status)) {
+        return res.status(400).json({ message: "Invalid visibility status" });
+      }
+
+      const location = await storage.updateLocationVisibility(userId, status);
+      if (!location) {
+        return res.status(404).json({ message: "User location not found" });
+      }
+      
+      res.json(location);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error updating visibility: " + error.message });
+    }
+  });
+
+  // Privacy routes
+  app.get("/api/privacy", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      let settings = await storage.getPrivacySettings(userId);
+      
+      if (!settings) {
+        settings = await storage.upsertPrivacySettings({ userId });
+      }
+      
+      res.json(settings);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching privacy settings: " + error.message });
+    }
+  });
+
+  app.put("/api/privacy", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const settingsData = insertPrivacySettingsSchema.parse({
+        ...req.body,
+        userId
+      });
+      const settings = await storage.upsertPrivacySettings(settingsData);
+      res.json(settings);
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid privacy settings", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error updating privacy settings: " + error.message });
+    }
+  });
+
+  // Chat routes
+  app.post("/api/chat/send", isAuthenticated, async (req: any, res) => {
+    try {
+      const fromUserId = req.user.claims.sub;
+      const messageData = insertChatMessageSchema.parse({
+        ...req.body,
+        fromUserId
+      });
+      const message = await storage.sendChatMessage(messageData);
+      res.status(201).json(message);
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid message data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error sending message: " + error.message });
+    }
+  });
+
+  app.get("/api/chat/:userId", isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const otherUserId = req.params.userId;
+      const limit = parseInt(req.query.limit as string) || 50;
+      
+      const messages = await storage.getChatMessages(currentUserId, otherUserId, limit);
+      res.json(messages);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching messages: " + error.message });
+    }
+  });
+
+  app.put("/api/chat/read/:fromUserId", isAuthenticated, async (req: any, res) => {
+    try {
+      const toUserId = req.user.claims.sub;
+      const fromUserId = req.params.fromUserId;
+      
+      await storage.markMessagesAsRead(toUserId, fromUserId);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error marking messages as read: " + error.message });
+    }
+  });
+
+  app.get("/api/chat/unread-count", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadMessageCount(userId);
+      res.json({ count });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching unread count: " + error.message });
+    }
+  });
+
+  // Meetup routes
+  app.post("/api/meetup/propose", isAuthenticated, async (req: any, res) => {
+    try {
+      const fromUserId = req.user.claims.sub;
+      const proposalData = insertMeetupProposalSchema.parse({
+        ...req.body,
+        fromUserId
+      });
+      const proposal = await storage.createMeetupProposal(proposalData);
+      res.status(201).json(proposal);
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid proposal data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error creating meetup proposal: " + error.message });
+    }
+  });
+
+  app.get("/api/meetup", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const proposals = await storage.getMeetupProposalsForUser(userId);
+      res.json(proposals);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching meetup proposals: " + error.message });
+    }
+  });
+
+  app.put("/api/meetup/:id/status", isAuthenticated, async (req: any, res) => {
+    try {
+      const { status } = req.body;
+      
+      if (!status || !["accepted", "declined", "cancelled"].includes(status)) {
+        return res.status(400).json({ message: "Invalid meetup status" });
+      }
+
+      const proposal = await storage.updateMeetupStatus(req.params.id, status);
+      if (!proposal) {
+        return res.status(404).json({ message: "Meetup proposal not found" });
+      }
+      
+      res.json(proposal);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error updating meetup status: " + error.message });
+    }
+  });
+
+  // Vehicle recommendation routes
+  app.post("/api/recommendations/send", isAuthenticated, async (req: any, res) => {
+    try {
+      const fromUserId = req.user.claims.sub;
+      const recommendationData = insertVehicleRecommendationSchema.parse({
+        ...req.body,
+        fromUserId
+      });
+      const recommendation = await storage.sendVehicleRecommendation(recommendationData);
+      res.status(201).json(recommendation);
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid recommendation data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error sending recommendation: " + error.message });
+    }
+  });
+
+  app.get("/api/recommendations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const recommendations = await storage.getVehicleRecommendationsForUser(userId);
+      res.json(recommendations);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching recommendations: " + error.message });
+    }
+  });
+
   const httpServer = createServer(app);
+  setupWebSocket(httpServer);
 
   return httpServer;
 }

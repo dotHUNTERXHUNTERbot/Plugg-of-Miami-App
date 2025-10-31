@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, numeric, jsonb, index } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, numeric, jsonb, index, boolean, doublePrecision } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -74,3 +74,102 @@ export type Booking = typeof bookings.$inferSelect;
 
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
+
+// User location tracking for social map feature
+export const userLocations = pgTable("user_locations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  latitude: doublePrecision("latitude").notNull(),
+  longitude: doublePrecision("longitude").notNull(),
+  visibilityStatus: text("visibility_status").notNull().default("online"), // online, invisible, offline
+  lastUpdated: timestamp("last_updated").notNull().defaultNow(),
+});
+
+// User privacy settings for location and chat features
+export const userPrivacySettings = pgTable("user_privacy_settings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  locationSharingEnabled: boolean("location_sharing_enabled").notNull().default(true),
+  showExactLocation: boolean("show_exact_location").notNull().default(false), // false shows general area
+  locationSharingRadius: integer("location_sharing_radius").notNull().default(5000), // meters
+  allowMessagesFrom: text("allow_messages_from").notNull().default("everyone"), // everyone, connections, none
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Chat messages between users
+export const chatMessages = pgTable("chat_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fromUserId: varchar("from_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  toUserId: varchar("to_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  message: text("message").notNull(),
+  read: boolean("read").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// Meetup proposals between users
+export const meetupProposals = pgTable("meetup_proposals", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fromUserId: varchar("from_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  toUserId: varchar("to_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  latitude: doublePrecision("latitude").notNull(),
+  longitude: doublePrecision("longitude").notNull(),
+  locationName: text("location_name"),
+  proposedTime: timestamp("proposed_time"),
+  message: text("message"),
+  status: text("status").notNull().default("pending"), // pending, accepted, declined, cancelled
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Vehicle recommendations shared between users
+export const vehicleRecommendations = pgTable("vehicle_recommendations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fromUserId: varchar("from_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  toUserId: varchar("to_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  vehicleId: varchar("vehicle_id").notNull().references(() => vehicles.id),
+  message: text("message"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+// Create insert schemas
+export const insertUserLocationSchema = createInsertSchema(userLocations).omit({
+  id: true,
+  lastUpdated: true,
+});
+
+export const insertPrivacySettingsSchema = createInsertSchema(userPrivacySettings).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  read: true,
+  createdAt: true,
+});
+
+export const insertMeetupProposalSchema = createInsertSchema(meetupProposals).omit({
+  id: true,
+  status: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertVehicleRecommendationSchema = createInsertSchema(vehicleRecommendations).omit({
+  id: true,
+  createdAt: true,
+});
+
+// Export types
+export type UserLocation = typeof userLocations.$inferSelect;
+export type InsertUserLocation = z.infer<typeof insertUserLocationSchema>;
+export type UserPrivacySettings = typeof userPrivacySettings.$inferSelect;
+export type InsertPrivacySettings = z.infer<typeof insertPrivacySettingsSchema>;
+export type ChatMessage = typeof chatMessages.$inferSelect;
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+export type MeetupProposal = typeof meetupProposals.$inferSelect;
+export type InsertMeetupProposal = z.infer<typeof insertMeetupProposalSchema>;
+export type VehicleRecommendation = typeof vehicleRecommendations.$inferSelect;
+export type InsertVehicleRecommendation = z.infer<typeof insertVehicleRecommendationSchema>;

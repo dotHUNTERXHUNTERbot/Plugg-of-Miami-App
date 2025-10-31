@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Home, Car, Calendar } from "lucide-react";
+import { Home, Car, Calendar, Users } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
 
 interface Vehicle {
   id: string;
@@ -17,6 +18,7 @@ export default function MobileBottomNav() {
   const [, setLocation] = useLocation();
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   const { data: vehicles } = useQuery<Vehicle[]>({
     queryKey: ["/api/vehicles"],
@@ -33,11 +35,13 @@ export default function MobileBottomNav() {
   };
 
   const navItems = [
-    { icon: Home, label: "Home", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-    { icon: Car, label: "Fleet", action: () => scrollToSection("fleet") },
+    { icon: Home, label: "Home", action: () => setLocation("/"), type: "route" },
+    { icon: Car, label: "Fleet", action: () => scrollToSection("fleet"), type: "scroll" },
+    ...(isAuthenticated ? [{ icon: Users, label: "Social", action: () => setLocation("/social"), type: "route" }] : []),
   ];
 
-  if (location !== "/") return null;
+  // Show nav on home, social, and booking pages
+  if (location !== "/" && location !== "/social" && !location.startsWith("/booking")) return null;
 
   // Sort vehicles by price (premium first) for booking slide
   const sortedVehicles = vehicles
@@ -58,7 +62,7 @@ export default function MobileBottomNav() {
                 onClick={item.action}
                 className="flex-1 flex-col min-h-[44px] h-auto py-2"
                 aria-label={item.label}
-                data-testid={`nav-${item.label.toLowerCase()}`}
+                data-testid={item.label === "Social" ? "button-social" : `nav-${item.label.toLowerCase()}`}
               >
                 <Icon className="w-5 h-5 mb-1" aria-hidden="true" />
                 <span className="text-xs">{item.label}</span>
