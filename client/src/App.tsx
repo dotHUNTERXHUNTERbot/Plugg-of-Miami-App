@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import Booking from "@/pages/Booking";
 import NotFound from "@/pages/not-found";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import AIChatbot from "@/components/AIChatbot";
 
 function Router() {
   return (
@@ -25,6 +26,7 @@ function App() {
         <Toaster />
         <Router />
         <MobileBottomNav />
+        <AIChatbot />
       </TooltipProvider>
     </QueryClientProvider>
   );

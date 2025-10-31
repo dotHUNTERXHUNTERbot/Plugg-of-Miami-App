@@ -15,6 +15,7 @@ This is Pluggo of Miami, a mobile-only luxury vehicle rental application featuri
 - ✅ Location autocomplete for common Miami pickup spots
 - ✅ Real-time price calculator in booking form
 - ✅ Smart sorting (Popular, Price Low-High, Price High-Low)
+- ✅ AI chatbot assistant to help customers navigate the app
 
 The tech stack consists of:
 - **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
@@ -44,6 +45,7 @@ Preferred communication style: Simple, everyday language.
   - VehicleCard: Quick quote calculator, WhatsApp contact button
   - Booking: Smart defaults, location autocomplete, real-time price calculator
   - Quick Booking Panel: Slide-up sheet with all vehicles for instant booking
+  - AIChatbot: Floating chat assistant with intelligent responses about vehicles, pricing, and booking
 
 **Routing Strategy**
 - Client-side routing using Wouter (lightweight alternative to React Router)
