@@ -412,7 +412,7 @@ export default function Booking() {
             </Button>
 
             <p className="text-xs text-muted-foreground text-center px-2">
-              We'll contact you within 24 hours to confirm your reservation and collect payment
+              We'll contact you within 24 hours to confirm your reservation
             </p>
           </form>
         </Card>

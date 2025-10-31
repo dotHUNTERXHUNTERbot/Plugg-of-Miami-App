@@ -171,11 +171,6 @@ Preferred communication style: Simple, everyday language.
 
 ### External Dependencies
 
-**Payment Processing**
-- Stripe integration prepared (@stripe/stripe-js, @stripe/react-stripe-js packages installed)
-- No active payment flow implemented yet
-- Likely intended for collecting deposits and rental payments
-
 **UI Component Library**
 - Radix UI primitives for accessible, unstyled component foundations
 - 25+ Radix UI packages for comprehensive UI patterns
