@@ -17,6 +17,7 @@ This is Plugg of Miami, a mobile-only luxury vehicle rental application featurin
 - ✅ Smart sorting (Popular, Price Low-High, Price High-Low)
 - ✅ AI chatbot assistant to help customers navigate the app
 - ✅ **Replit Auth login system** - Beautiful landing page for logged-out users, secure authentication with email/password and social logins (Google, GitHub, Apple), user database with sessions
+- ✅ **Social Networking Feature** - Real-time location sharing on interactive map, peer-to-peer chat, meetup coordination, vehicle recommendations, privacy controls with session-authenticated WebSocket connections
 
 The tech stack consists of:
 - **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
