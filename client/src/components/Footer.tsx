@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Instagram, Twitter } from "lucide-react";
+import { Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -8,20 +8,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 mb-8">
           <div>
             <h3 className="text-xl font-bold text-primary mb-4" data-testid="text-footer-brand">
-              Miami Luxury Rentals
+              PLUGG OF MIAMI
             </h3>
             <p className="text-muted-foreground mb-4" data-testid="text-footer-tagline">
-              Premium vehicle rentals in the heart of Miami
+              Exotic Car & Yacht Rentals
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-facebook">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-instagram">
+              <a href="https://www.instagram.com/pluggofmia?igsh=cGN3NnUzazU5YmU4" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-instagram">
                 <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-twitter">
-                <Twitter className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -88,22 +82,19 @@ export default function Footer() {
             </h4>
             <div className="space-y-2 text-muted-foreground">
               <p data-testid="text-footer-phone">
-                <a href="tel:+13055551234" className="hover:text-primary transition-colors">
-                  (305) 555-1234
+                <a href="tel:+15618736288" className="hover:text-primary transition-colors">
+                  (561) 873-6288
                 </a>
               </p>
               <p data-testid="text-footer-email">
-                <a href="mailto:info@miamiluxuryrentals.com" className="hover:text-primary transition-colors">
-                  info@miamiluxuryrentals.com
+                <a href="mailto:contactpomgroup@gmail.com" className="hover:text-primary transition-colors">
+                  contactpomgroup@gmail.com
                 </a>
               </p>
               <p data-testid="text-footer-address">
-                123 Ocean Drive
+                2187 SW 1st Street
                 <br />
-                Miami Beach, FL 33139
-              </p>
-              <p data-testid="text-footer-hours">
-                Mon-Sun: 8AM - 10PM
+                Miami, Florida 33135
               </p>
             </div>
           </div>
@@ -111,7 +102,7 @@ export default function Footer() {
 
         <div className="border-t pt-8 flex flex-col justify-between items-center gap-4 text-sm text-muted-foreground">
           <p data-testid="text-footer-copyright">
-            © 2024 Miami Luxury Rentals. All rights reserved.
+            © 2025 Plugg of Miami. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="/" data-testid="link-footer-privacy">

@@ -31,11 +31,31 @@ export const vehicles = pgTable("vehicles", {
   category: text("category").notNull(),
   image: text("image").notNull(),
   pricePerDay: numeric("price_per_day", { precision: 10, scale: 2 }).notNull(),
+  deposit: numeric("deposit", { precision: 10, scale: 2 }).notNull(),
   passengers: integer("passengers").notNull(),
   transmission: text("transmission").notNull(),
   fuelType: text("fuel_type").notNull(),
   luggage: integer("luggage").notNull(),
   available: integer("available").notNull().default(1),
+});
+
+export const yachts = pgTable("yachts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  size: text("size").notNull(),
+  image: text("image"),
+  price4Hours: numeric("price_4_hours", { precision: 10, scale: 2 }).notNull(),
+  price5Hours: numeric("price_5_hours", { precision: 10, scale: 2 }).notNull(),
+  price6Hours: numeric("price_6_hours", { precision: 10, scale: 2 }).notNull(),
+  available: integer("available").notNull().default(1),
+});
+
+export const jetskis = pgTable("jetskis", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  pricePerHour: numeric("price_per_hour", { precision: 10, scale: 2 }).notNull(),
+  image: text("image"),
+  available: integer("available").notNull().default(10),
 });
 
 export const bookings = pgTable("bookings", {
@@ -57,6 +77,14 @@ export const insertVehicleSchema = createInsertSchema(vehicles).omit({
   id: true,
 });
 
+export const insertYachtSchema = createInsertSchema(yachts).omit({
+  id: true,
+});
+
+export const insertJetskiSchema = createInsertSchema(jetskis).omit({
+  id: true,
+});
+
 export const insertBookingSchema = createInsertSchema(bookings).omit({
   id: true,
   createdAt: true,
@@ -69,6 +97,10 @@ export const insertBookingSchema = createInsertSchema(bookings).omit({
 
 export type InsertVehicle = z.infer<typeof insertVehicleSchema>;
 export type Vehicle = typeof vehicles.$inferSelect;
+export type InsertYacht = z.infer<typeof insertYachtSchema>;
+export type Yacht = typeof yachts.$inferSelect;
+export type InsertJetski = z.infer<typeof insertJetskiSchema>;
+export type Jetski = typeof jetskis.$inferSelect;
 export type InsertBooking = z.infer<typeof insertBookingSchema>;
 export type Booking = typeof bookings.$inferSelect;
 
