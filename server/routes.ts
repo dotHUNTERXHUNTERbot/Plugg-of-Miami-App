@@ -206,13 +206,13 @@ Location: Miami, Florida`;
   app.put("/api/location/visibility", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { status } = req.body;
+      const { visibilityStatus } = req.body;
       
-      if (!status || !["online", "invisible", "offline"].includes(status)) {
+      if (!visibilityStatus || !["online", "invisible", "offline"].includes(visibilityStatus)) {
         return res.status(400).json({ message: "Invalid visibility status" });
       }
 
-      const location = await storage.updateLocationVisibility(userId, status);
+      const location = await storage.updateLocationVisibility(userId, visibilityStatus);
       if (!location) {
         return res.status(404).json({ message: "User location not found" });
       }

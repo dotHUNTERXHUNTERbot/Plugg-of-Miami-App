@@ -78,7 +78,7 @@ export type User = typeof users.$inferSelect;
 // User location tracking for social map feature
 export const userLocations = pgTable("user_locations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: varchar("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
   latitude: doublePrecision("latitude").notNull(),
   longitude: doublePrecision("longitude").notNull(),
   visibilityStatus: text("visibility_status").notNull().default("online"), // online, invisible, offline
