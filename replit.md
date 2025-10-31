@@ -2,7 +2,18 @@
 
 ## Overview
 
-This is Pluggo of Miami, a luxury vehicle rental application featuring exotic cars and yachts. The application provides a streamlined booking experience with a visually-driven interface matching the vibrant Miami aesthetic. It emphasizes the brand's purple sunset gradient, gold accents, teal highlights, and mobile-first responsive design optimized for both Android and iOS devices.
+This is Pluggo of Miami, a mobile-only luxury vehicle rental application featuring exotic cars. The application provides a streamlined booking experience with AI-responsive features for maximum customer efficiency. All backend data is persisted to a PostgreSQL cloud database.
+
+**Recent Updates (October 2025)**:
+- ✅ Migrated to PostgreSQL cloud database with all 12 vehicles seeded
+- ✅ Flush/seamless UI design with rounded-full buttons and minimal borders
+- ✅ Vehicle count badges on category filters
+- ✅ WhatsApp instant contact buttons on vehicle cards and bottom nav
+- ✅ Quick quote calculator showing 1-day, 3-day, and week prices
+- ✅ Smart form defaults (tomorrow pickup, +3 days return)
+- ✅ Location autocomplete for common Miami pickup spots
+- ✅ Real-time price calculator in booking form
+- ✅ Smart sorting (Popular, Price Low-High, Price High-Low)
 
 The tech stack consists of:
 - **Frontend**: React with TypeScript, Vite build tool, Wouter for routing
@@ -26,7 +37,11 @@ Preferred communication style: Simple, everyday language.
 - Shared UI components from shadcn/ui library located in `client/src/components/ui/`
 - Custom feature components in `client/src/components/` (Header, Hero, VehicleFleet, VehicleCard, CategoryFilter, Features, Stats, Footer, MobileBottomNav)
 - Pages in `client/src/pages/` (Home, Booking, NotFound)
-- Mobile-specific components: MobileBottomNav (bottom navigation), CategoryFilter (vehicle filtering)
+- Mobile-specific components: 
+  - MobileBottomNav: Home, Fleet, WhatsApp, Menu navigation
+  - CategoryFilter: Categories with vehicle counts
+  - VehicleCard: Quick quote calculator, WhatsApp contact button
+  - Booking: Smart defaults, location autocomplete, real-time price calculator
 
 **Routing Strategy**
 - Client-side routing using Wouter (lightweight alternative to React Router)
@@ -42,9 +57,10 @@ Preferred communication style: Simple, everyday language.
 **Styling System**
 - Tailwind CSS utility-first approach with custom configuration
 - Branded color scheme: Gold primary (#F5A623), Teal accent (#20D4C4), Purple-to-orange gradient hero
+- Flush design aesthetic: rounded-full buttons, borderless UI, minimal shadows
 - Design tokens defined via CSS variables for theming support (light/dark modes)
 - Custom utility classes: `hover-elevate`, `active-elevate-2` for interactive feedback with touch optimization
-- Responsive breakpoints: mobile-first design with sm, md, lg breakpoints
+- Mobile-only layout: forced single-column design, no desktop responsive breakpoints
 - Typography: Inter for headings/UI, System UI stack for body text
 - Touch-optimized: 44px minimum tap targets, mobile-specific hover handling
 
@@ -70,9 +86,11 @@ Preferred communication style: Simple, everyday language.
 ### Data Storage
 
 **Database Choice: PostgreSQL**
-- Neon serverless PostgreSQL for cloud-native deployment
+- Neon serverless PostgreSQL for cloud-native deployment (Replit's built-in database)
 - Connection pooling via @neondatabase/serverless driver
 - Database URL configured via environment variable
+- All 12 vehicles automatically seeded on first run
+- DatabaseStorage class replaces MemStorage for persistent cloud data
 
 **ORM: Drizzle**
 - Type-safe schema definitions in `shared/schema.ts`
