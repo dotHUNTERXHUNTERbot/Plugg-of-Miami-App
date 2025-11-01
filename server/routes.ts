@@ -12,7 +12,7 @@ import {
 import { z } from "zod";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { setupWebSocket } from "./websocket";
-import { sendBookingNotification } from "./lib/resend";
+import { sendBookingNotification, sendCustomerConfirmation } from "./lib/resend";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication middleware
@@ -105,9 +105,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const bookingData = insertBookingSchema.parse(req.body);
       const booking = await storage.createBooking(bookingData);
       
-      // Send email notification asynchronously (don't block response)
+      // Send email notifications asynchronously (don't block response)
       // Wrapped in try-catch to prevent server crashes from email failures
       try {
+        // Send notification to business
         sendBookingNotification({
           customerName: bookingData.customerName,
           customerEmail: bookingData.customerEmail,
@@ -122,8 +123,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }).catch(emailError => {
           console.error('Failed to send booking notification email:', emailError);
         });
+        
+        // Send confirmation to customer
+        sendCustomerConfirmation({
+          customerName: bookingData.customerName,
+          customerEmail: bookingData.customerEmail,
+          customerPhone: bookingData.customerPhone,
+          rentalType: bookingData.rentalType,
+          rentalItemId: bookingData.rentalItemId,
+          pickupDate: bookingData.pickupDate,
+          returnDate: bookingData.returnDate,
+          pickupLocation: bookingData.pickupLocation,
+          additionalRequests: bookingData.additionalRequests,
+          totalPrice: bookingData.totalPrice,
+        }).catch(emailError => {
+          console.error('Failed to send customer confirmation email:', emailError);
+        });
       } catch (importError) {
-        console.error('Failed to import or execute email notification:', importError);
+        console.error('Failed to import or execute email notifications:', importError);
       }
       
       res.status(201).json(booking);
