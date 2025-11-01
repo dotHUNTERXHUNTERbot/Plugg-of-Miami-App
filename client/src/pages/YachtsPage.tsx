@@ -154,7 +154,7 @@ export default function YachtsPage() {
               </CardContent>
               <CardFooter>
                 <Link href={`/booking?yacht=${yacht.id}`} className="w-full">
-                  <Button className="w-full rounded-full" data-testid={`button-book-${yacht.id}`}>
+                  <Button className="w-full rounded-full ripple-effect button-press" data-testid={`button-book-${yacht.id}`}>
                     Book Now
                   </Button>
                 </Link>
@@ -228,7 +228,7 @@ export default function YachtsPage() {
               </CardContent>
               <CardFooter>
                 <Link href={`/booking?jetski=${jetski.id}`} className="w-full">
-                  <Button className="w-full rounded-full" data-testid={`button-book-${jetski.id}`}>
+                  <Button className="w-full rounded-full ripple-effect button-press" data-testid={`button-book-${jetski.id}`}>
                     Book Now
                   </Button>
                 </Link>

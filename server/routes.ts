@@ -12,6 +12,7 @@ import {
 import { z } from "zod";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { setupWebSocket } from "./websocket";
+import { sendBookingNotification } from "./lib/resend";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication middleware
@@ -103,6 +104,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const bookingData = insertBookingSchema.parse(req.body);
       const booking = await storage.createBooking(bookingData);
+      
+      // Send email notification asynchronously (don't block response)
+      // Wrapped in try-catch to prevent server crashes from email failures
+      try {
+        sendBookingNotification({
+          customerName: bookingData.customerName,
+          customerEmail: bookingData.customerEmail,
+          customerPhone: bookingData.customerPhone,
+          rentalType: bookingData.rentalType,
+          rentalItemId: bookingData.rentalItemId,
+          pickupDate: bookingData.pickupDate,
+          returnDate: bookingData.returnDate,
+          pickupLocation: bookingData.pickupLocation,
+          additionalRequests: bookingData.additionalRequests,
+          totalPrice: bookingData.totalPrice,
+        }).catch(emailError => {
+          console.error('Failed to send booking notification email:', emailError);
+        });
+      } catch (importError) {
+        console.error('Failed to import or execute email notification:', importError);
+      }
+      
       res.status(201).json(booking);
     } catch (error: any) {
       if (error instanceof z.ZodError) {

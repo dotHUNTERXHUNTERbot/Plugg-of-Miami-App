@@ -15,11 +15,14 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import type { Vehicle, Yacht, Jetski } from "@shared/schema";
 
 export default function BookingPage() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  const [showSuccess, setShowSuccess] = useState(false);
   
   const [formData, setFormData] = useState({
     fullName: "",
@@ -96,12 +99,11 @@ export default function BookingPage() {
       });
     },
     onSuccess: () => {
-      toast({
-        title: "Booking Request Submitted!",
-        description: "We'll contact you within 24 hours to confirm your reservation.",
-      });
-      queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
-      setLocation("/vehicles");
+      setShowSuccess(true);
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
+        setLocation("/vehicles");
+      }, 2500);
     },
     onError: (error: Error) => {
       toast({
@@ -118,9 +120,61 @@ export default function BookingPage() {
   };
 
   return (
-    <div className="min-h-screen pb-24 pt-20">
+    <motion.div 
+      className="min-h-screen pb-24 pt-20"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
+      <AnimatePresence>
+        {showSuccess && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="bg-card p-8 rounded-lg shadow-2xl text-center max-w-md mx-4"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", duration: 0.5 }}
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+              >
+                <CheckCircle2 className="w-20 h-20 mx-auto text-primary mb-4" />
+              </motion.div>
+              <motion.h2
+                className="text-2xl font-bold text-primary mb-2"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                Booking Confirmed!
+              </motion.h2>
+              <motion.p
+                className="text-muted-foreground"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                We'll contact you within 24 hours to confirm your reservation.
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="max-w-2xl mx-auto px-4 py-8">
-        <Card>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+        <Card className="transition-all duration-300 hover:shadow-lg">
           <CardHeader>
             <CardTitle className="text-2xl" data-testid="heading-booking">
               Book Your Rental
@@ -288,7 +342,7 @@ export default function BookingPage() {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full rounded-full"
+                className="w-full rounded-full ripple-effect button-press"
                 disabled={bookingMutation.isPending}
                 data-testid="button-submit"
               >
@@ -301,7 +355,8 @@ export default function BookingPage() {
             </form>
           </CardContent>
         </Card>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

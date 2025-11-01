@@ -128,7 +128,7 @@ export default function VehiclesPage() {
               </CardContent>
               <CardFooter>
                 <Link href={`/booking?vehicle=${vehicle.id}`} className="w-full">
-                  <Button className="w-full rounded-full" data-testid={`button-book-${vehicle.id}`}>
+                  <Button className="w-full rounded-full ripple-effect button-press" data-testid={`button-book-${vehicle.id}`}>
                     Book Now
                   </Button>
                 </Link>
