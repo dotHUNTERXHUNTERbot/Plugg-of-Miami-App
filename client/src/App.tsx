@@ -11,6 +11,7 @@ import VehiclesPage from "@/pages/VehiclesPage";
 import YachtsPage from "@/pages/YachtsPage";
 import BookingPage from "@/pages/BookingPage";
 import ProfilePage from "@/pages/ProfilePage";
+import ContactPage from "@/pages/ContactPage";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
@@ -65,6 +66,7 @@ function Router() {
         <Route path="/vehicles" component={VehiclesPage} />
         <Route path="/yachts" component={YachtsPage} />
         <Route path="/booking" component={BookingPage} />
+        <Route path="/contact" component={ContactPage} />
         <Route path="/profile" component={ProfilePage} />
         <Route component={NotFound} />
       </Switch>
