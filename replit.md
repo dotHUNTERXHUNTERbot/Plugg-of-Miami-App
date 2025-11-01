@@ -5,6 +5,7 @@
 This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity. All backend data is persisted to a PostgreSQL cloud database.
 
 **Recent Updates (November 2025)**:
+- ✅ **Native Mobile App Configuration**: Capacitor installed and configured for iOS App Store and Google Play Store deployment
 - ✅ **Complete Application Rebuild**: Removed social networking features, focused on core rental booking experience
 - ✅ **Purple & Gold Theme**: Comprehensive brand identity with purple primary (HSL 267, 75%, 55%) and gold secondary (HSL 45, 95%, 60%) throughout all pages and components
 - ✅ **Database**: PostgreSQL with vehicles (12 exotic cars), yachts (5 with tiered pricing), jetskis (hourly rentals), polymorphic bookings table
@@ -14,6 +15,7 @@ This is Plugg of Miami, a mobile-only luxury vehicle rental application featurin
 - ✅ **Three Rental Categories**: Separate page for vehicles, combined page for yachts and jetskis with category-specific pricing displays
 - ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
 - ✅ **Email Notifications**: Dual email system sends booking notifications to business (contactpomgroup@gmail.com) and confirmation emails to customers with branded templates
+- ✅ **Contact Page**: Dedicated contact form with email submissions to business
 - ✅ **Framer Motion Animations**: Complete animation system with page transitions, card stagger effects, success modal animations, bottom nav indicator, and ripple button effects
 - ✅ **Profile Page**: User info display with logout functionality, avatar with initials, and contact information card with Instagram link
 - ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, Book, and Profile tabs
@@ -159,6 +161,39 @@ Preferred communication style: Simple, everyday language.
 - Mobile menu with proper tap target sizes
 - Form inputs optimized for mobile keyboards
 - Scrollbar hiding for horizontal scroll elements
+
+### Native Mobile App (Capacitor)
+
+**App Store Deployment Ready**
+- **Capacitor 7.4.4** installed and configured for native iOS/Android builds
+- **App Identity**:
+  - App Name: "Plugg of Miami"
+  - iOS Bundle ID: `com.pluggofmiami.app`
+  - Android Package: `com.pluggofmiami.app`
+- **Native Plugins Installed**:
+  - `@capacitor/splash-screen` - Branded splash screen with purple/gold colors
+  - `@capacitor/status-bar` - Styled status bar matching brand
+  - `@capacitor/keyboard` - Enhanced keyboard handling for mobile
+- **Platform Projects**:
+  - iOS Xcode project in `/ios` directory (requires Mac to build)
+  - Android Studio project in `/android` directory
+- **Configuration File**: `capacitor.config.ts` with optimized mobile settings
+- **Build Documentation**: See `MOBILE_BUILD_GUIDE.md` for complete App Store/Play Store submission instructions
+- **Quick Reference**: See `MOBILE_QUICK_START.md` for common commands
+
+**Build Process**:
+1. `npm run build` - Build production web app
+2. `npx cap sync` - Copy to native projects
+3. `npx cap open ios` - Open in Xcode (Mac only)
+4. `npx cap open android` - Open in Android Studio
+5. Build and submit through respective IDEs
+
+**Requirements for Deployment**:
+- Apple Developer Account ($99/year) for iOS App Store
+- Google Play Developer Account ($25 one-time) for Google Play
+- Mac computer or cloud Mac service for iOS builds
+- Xcode 14+ for iOS
+- Android Studio for Android
 
 ### Authentication & Authorization
 
