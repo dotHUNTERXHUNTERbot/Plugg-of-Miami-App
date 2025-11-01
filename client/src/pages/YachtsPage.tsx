@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Anchor, Waves } from "lucide-react";
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import type { Yacht, Jetski } from "@shared/schema";
 
 export default function YachtsPage() {
@@ -17,34 +18,68 @@ export default function YachtsPage() {
 
   if (isLoadingYachts || isLoadingJetskis) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="text-muted-foreground">Loading water activities...</div>
+      <div className="min-h-screen pb-24 pt-20">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="mb-8 animate-pulse">
+            <div className="h-10 w-64 bg-muted rounded-md mb-2"></div>
+            <div className="h-6 w-96 bg-muted rounded-md"></div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(5)].map((_, i) => (
+              <Card key={i} className="animate-pulse">
+                <CardHeader>
+                  <div className="h-6 w-3/4 bg-muted rounded-md"></div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="aspect-video bg-muted rounded-md"></div>
+                  <div className="space-y-2">
+                    <div className="h-4 w-full bg-muted rounded-md"></div>
+                    <div className="h-4 w-2/3 bg-muted rounded-md"></div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pb-24 pt-20">
+    <motion.div 
+      className="min-h-screen pb-24 pt-20"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-8">
+        <motion.div 
+          className="mb-8"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
           <h1 className="text-4xl font-bold text-primary mb-2" data-testid="heading-yachts">
             Yachts & Jetskis
           </h1>
           <p className="text-muted-foreground" data-testid="text-yachts-description">
             Experience luxury on the water with our premium fleet
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mb-6">
+        <motion.div 
+          className="mb-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
           <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-yacht-section">
             Luxury Yachts
           </h2>
           <p className="text-sm text-muted-foreground">
             Premium yacht rentals with tiered pricing
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {yachts && yachts.length === 0 && (
@@ -53,8 +88,14 @@ export default function YachtsPage() {
               <p className="text-muted-foreground">No yachts available at the moment. Please check back soon.</p>
             </div>
           )}
-          {yachts?.map((yacht) => (
-            <Card key={yacht.id} className="hover-elevate" data-testid={`card-yacht-${yacht.id}`}>
+          {yachts?.map((yacht, index) => (
+            <motion.div
+              key={yacht.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+            >
+            <Card className="hover-elevate transition-all duration-300 hover:shadow-lg hover:-translate-y-1" data-testid={`card-yacht-${yacht.id}`}>
               <CardHeader>
                 <div className="flex items-start justify-between gap-2">
                   <CardTitle className="text-xl" data-testid={`text-yacht-name-${yacht.id}`}>
@@ -119,17 +160,23 @@ export default function YachtsPage() {
                 </Link>
               </CardFooter>
             </Card>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-16 mb-6">
+        <motion.div 
+          className="mt-16 mb-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+        >
           <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-jetski-section">
             Jetski Rentals
           </h2>
           <p className="text-sm text-muted-foreground">
             Feel the thrill of the waves with our high-performance jetskis
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {jetskis && jetskis.length === 0 && (
@@ -138,8 +185,14 @@ export default function YachtsPage() {
               <p className="text-muted-foreground">No jetskis available at the moment. Please check back soon.</p>
             </div>
           )}
-          {jetskis?.map((jetski) => (
-            <Card key={jetski.id} className="hover-elevate" data-testid={`card-jetski-${jetski.id}`}>
+          {jetskis?.map((jetski, index) => (
+            <motion.div
+              key={jetski.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: (yachts?.length || 0) * 0.05 + index * 0.05 }}
+            >
+            <Card className="hover-elevate transition-all duration-300 hover:shadow-lg hover:-translate-y-1" data-testid={`card-jetski-${jetski.id}`}>
               <CardHeader>
                 <CardTitle className="text-xl" data-testid={`text-jetski-name-${jetski.id}`}>
                   {jetski.name}
@@ -181,9 +234,10 @@ export default function YachtsPage() {
                 </Link>
               </CardFooter>
             </Card>
+            </motion.div>
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

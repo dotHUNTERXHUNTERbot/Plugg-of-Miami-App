@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Car, Users, Fuel, Luggage } from "lucide-react";
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import type { Vehicle } from "@shared/schema";
 
 export default function VehiclesPage() {
@@ -13,29 +14,64 @@ export default function VehiclesPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="text-muted-foreground">Loading vehicles...</div>
+      <div className="min-h-screen pb-24 pt-20">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="mb-8 animate-pulse">
+            <div className="h-10 w-64 bg-muted rounded-md mb-2"></div>
+            <div className="h-6 w-96 bg-muted rounded-md"></div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <Card key={i} className="animate-pulse">
+                <CardHeader>
+                  <div className="h-6 w-3/4 bg-muted rounded-md"></div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="aspect-video bg-muted rounded-md"></div>
+                  <div className="space-y-2">
+                    <div className="h-4 w-full bg-muted rounded-md"></div>
+                    <div className="h-4 w-2/3 bg-muted rounded-md"></div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pb-24 pt-20">
+    <motion.div 
+      className="min-h-screen pb-24 pt-20"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-8">
+        <motion.div 
+          className="mb-8"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
           <h1 className="text-4xl font-bold text-primary mb-2" data-testid="heading-vehicles">
             Vehicle Rentals
           </h1>
           <p className="text-muted-foreground" data-testid="text-vehicles-description">
             Choose from our premium fleet of vehicles
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {vehicles?.map((vehicle) => (
-            <Card key={vehicle.id} className="hover-elevate" data-testid={`card-vehicle-${vehicle.id}`}>
+          {vehicles?.map((vehicle, index) => (
+            <motion.div
+              key={vehicle.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+            >
+              <Card className="hover-elevate transition-all duration-300 hover:shadow-lg hover:-translate-y-1" data-testid={`card-vehicle-${vehicle.id}`}>
               <CardHeader>
                 <div className="flex items-start justify-between gap-2">
                   <CardTitle className="text-xl" data-testid={`text-vehicle-name-${vehicle.id}`}>
@@ -98,9 +134,10 @@ export default function VehiclesPage() {
                 </Link>
               </CardFooter>
             </Card>
+            </motion.div>
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
