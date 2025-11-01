@@ -14,7 +14,8 @@ This is Plugg of Miami, a mobile-only luxury vehicle rental application featurin
 - ✅ **Three Rental Categories**: Separate page for vehicles, combined page for yachts and jetskis with category-specific pricing displays
 - ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
 - ✅ **Profile Page**: User info display with logout functionality
-- ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, and Book tabs
+- ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, Book, and Profile tabs
+- ✅ **Scroll-to-Top**: Automatic scroll to top when navigating between pages for better UX
 - ✅ **Mobile-First Design**: Touch-optimized UI with 44px minimum tap targets and mobile-specific interactions
 
 The tech stack consists of:
@@ -38,6 +39,7 @@ Preferred communication style: Simple, everyday language.
 - Component hierarchy: Pages → Feature Components → UI Components
 - Shared UI components from shadcn/ui library located in `client/src/components/ui/`
 - Custom feature components in `client/src/components/` (Header, BottomNav, Footer)
+- ScrollToTop component in App.tsx automatically scrolls to top on route changes
 - Pages in `client/src/pages/`:
   - VehiclesPage: Browse 12 exotic vehicles with actual photos, daily rates and deposits
   - YachtsPage: Browse 5 luxury yachts with images and 4hr/5hr/6hr pricing tiers, plus jetski rentals with hourly rates (combined water activities page)
