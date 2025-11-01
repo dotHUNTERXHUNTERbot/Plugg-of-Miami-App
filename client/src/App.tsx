@@ -12,7 +12,6 @@ import YachtsPage from "@/pages/YachtsPage";
 import JetskisPage from "@/pages/JetskisPage";
 import BookingPage from "@/pages/BookingPage";
 import ProfilePage from "@/pages/ProfilePage";
-import SocialMapPage from "@/pages/SocialMapPage";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
@@ -57,8 +56,6 @@ function Router() {
         <Route path="/yachts" component={YachtsPage} />
         <Route path="/jetskis" component={JetskisPage} />
         <Route path="/booking" component={BookingPage} />
-        <Route path="/map" component={SocialMapPage} />
-        <Route path="/social" component={SocialMapPage} />
         <Route path="/profile" component={ProfilePage} />
         <Route component={NotFound} />
       </Switch>

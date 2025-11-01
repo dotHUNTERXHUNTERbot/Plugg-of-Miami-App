@@ -2,19 +2,19 @@
 
 ## Overview
 
-This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity, plus social features for connecting users. All backend data is persisted to a PostgreSQL cloud database.
+This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity. All backend data is persisted to a PostgreSQL cloud database.
 
 **Recent Updates (November 2025)**:
-- ✅ **Complete Application Rebuild**: Removed old social networking features, focused on core rental booking experience
+- ✅ **Complete Application Rebuild**: Removed social networking features, focused on core rental booking experience
 - ✅ **Purple & Gold Theme**: Comprehensive brand identity with purple primary (HSL 267, 75%, 55%) and gold secondary (HSL 45, 95%, 60%) throughout all pages and components
 - ✅ **Database**: PostgreSQL with vehicles (12 exotic cars), yachts (5 with tiered pricing), jetskis (hourly rentals), polymorphic bookings table
+- ✅ **Vehicle & Yacht Images**: All vehicles and yachts display actual photos from pluggofmiami.com CDN
 - ✅ **Splash Screen**: Animated logo intro with purple/gold gradient background
 - ✅ **Replit Auth**: Login page with sign up and password recovery (OAuth integration with Google, GitHub, Apple)
 - ✅ **Three Rental Categories**: Separate pages for vehicles, yachts, and jetskis with category-specific pricing displays
 - ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
-- ✅ **Social Map**: Dark seamless design with Google Maps integration, nearby user discovery, real-time location sharing, and chat features
 - ✅ **Profile Page**: User info display with logout functionality
-- ✅ **Bottom Navigation**: Fixed navigation bar with Fleet, Map, Book, Social, and Profile tabs
+- ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, and Book tabs
 - ✅ **Mobile-First Design**: Touch-optimized UI with 44px minimum tap targets and mobile-specific interactions
 
 The tech stack consists of:
@@ -39,11 +39,10 @@ Preferred communication style: Simple, everyday language.
 - Shared UI components from shadcn/ui library located in `client/src/components/ui/`
 - Custom feature components in `client/src/components/` (Header, BottomNav, Footer)
 - Pages in `client/src/pages/`:
-  - VehiclesPage: Browse 12 exotic vehicles with daily rates and deposits
-  - YachtsPage: Browse 5 luxury yachts with 4hr/5hr/6hr pricing tiers
+  - VehiclesPage: Browse 12 exotic vehicles with actual photos, daily rates and deposits
+  - YachtsPage: Browse 5 luxury yachts with images and 4hr/5hr/6hr pricing tiers
   - JetskisPage: Hourly jetski rentals with pricing info
   - BookingPage: Polymorphic booking form for all rental types
-  - SocialMapPage: Dark seamless design with Google Maps, nearby users, location sharing
   - ProfilePage: User profile display with logout
   - LoginPage: Authentication with Replit Auth (email/password + OAuth)
   - NotFound: 404 error page
@@ -57,7 +56,6 @@ Preferred communication style: Simple, everyday language.
   - `/yachts` → YachtsPage
   - `/jetskis` → JetskisPage
   - `/booking` → BookingPage
-  - `/map` and `/social` → SocialMapPage
   - `/profile` → ProfilePage
   - 404 → NotFound
 - URL query parameters for passing vehicle selection to booking page

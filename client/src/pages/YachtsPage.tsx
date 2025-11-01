@@ -47,8 +47,19 @@ export default function YachtsPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="aspect-video bg-muted rounded-md flex items-center justify-center">
-                  <Anchor className="w-16 h-16 text-muted-foreground" />
+                <div className="aspect-video bg-muted rounded-md overflow-hidden">
+                  {yacht.image ? (
+                    <img 
+                      src={yacht.image ?? undefined} 
+                      alt={yacht.name}
+                      className="w-full h-full object-cover"
+                      data-testid={`img-yacht-${yacht.id}`}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-muted">
+                      <Anchor className="w-16 h-16 text-muted-foreground" />
+                    </div>
+                  )}
                 </div>
                 
                 <div className="pt-4 border-t space-y-3">

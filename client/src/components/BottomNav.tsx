@@ -1,15 +1,13 @@
 import { Link, useLocation } from "wouter";
-import { Car, MapPin, Calendar, Users, User } from "lucide-react";
+import { Car, Anchor, Calendar } from "lucide-react";
 
 export default function BottomNav() {
   const [location] = useLocation();
 
   const navItems = [
-    { path: "/vehicles", label: "Fleet", icon: Car, testId: "nav-vehicles" },
-    { path: "/map", label: "Map", icon: MapPin, testId: "nav-map" },
+    { path: "/vehicles", label: "Vehicles", icon: Car, testId: "nav-vehicles" },
+    { path: "/yachts", label: "Yachts", icon: Anchor, testId: "nav-yachts" },
     { path: "/booking", label: "Book", icon: Calendar, testId: "nav-booking" },
-    { path: "/social", label: "Social", icon: Users, testId: "nav-social" },
-    { path: "/profile", label: "Profile", icon: User, testId: "nav-profile" },
   ];
 
   return (
