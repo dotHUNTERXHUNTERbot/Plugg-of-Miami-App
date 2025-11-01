@@ -22,11 +22,7 @@ export default function ContactPage() {
 
   const contactMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      return apiRequest("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
+      return apiRequest("POST", "/api/contact", data);
     },
     onSuccess: () => {
       setShowSuccess(true);

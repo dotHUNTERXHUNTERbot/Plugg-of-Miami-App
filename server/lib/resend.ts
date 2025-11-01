@@ -239,3 +239,88 @@ export async function sendCustomerConfirmation(bookingData: {
     throw error;
   }
 }
+
+export async function sendContactMessage(contactData: {
+  name: string;
+  email: string;
+  phone?: string;
+  message: string;
+}) {
+  try {
+    const { client, fromEmail } = await getUncachableResendClient();
+    
+    const emailHtml = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+            .header { background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+            .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+            .info-row { margin: 15px 0; padding: 10px; background: white; border-radius: 4px; }
+            .label { font-weight: bold; color: #7c3aed; }
+            .message-box { background: white; padding: 20px; border-left: 4px solid #7c3aed; border-radius: 4px; margin: 20px 0; }
+            .footer { margin-top: 20px; padding-top: 20px; border-top: 2px solid #7c3aed; text-align: center; color: #666; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1>💬 New Contact Message</h1>
+              <p>Plugg of Miami</p>
+            </div>
+            <div class="content">
+              <h2>New Message from Website</h2>
+              
+              <div class="info-row">
+                <span class="label">Name:</span> ${contactData.name}
+              </div>
+              <div class="info-row">
+                <span class="label">Email:</span> <a href="mailto:${contactData.email}" style="color: #7c3aed;">${contactData.email}</a>
+              </div>
+              ${contactData.phone ? `
+              <div class="info-row">
+                <span class="label">Phone:</span> <a href="tel:${contactData.phone}" style="color: #7c3aed;">${contactData.phone}</a>
+              </div>
+              ` : ''}
+              
+              <div class="message-box">
+                <span class="label">Message:</span><br/><br/>
+                ${contactData.message.replace(/\n/g, '<br/>')}
+              </div>
+              
+              <div style="background: #e0f2fe; border-left: 4px solid #0ea5e9; padding: 15px; margin: 20px 0; border-radius: 4px;">
+                <strong>📧 Quick Reply:</strong>
+                <p style="margin: 10px 0 0 0;">
+                  <a href="mailto:${contactData.email}?subject=Re: Your inquiry to Plugg of Miami" style="color: #0ea5e9; text-decoration: none;">
+                    Click here to reply directly to ${contactData.name}
+                  </a>
+                </p>
+              </div>
+              
+              <div class="footer">
+                <p>This message was sent via the Plugg of Miami contact form</p>
+                <p style="color: #999; font-size: 12px;">Received on ${new Date().toLocaleString()}</p>
+              </div>
+            </div>
+          </div>
+        </body>
+      </html>
+    `;
+
+    const result = await client.emails.send({
+      from: fromEmail,
+      to: ['contactpomgroup@gmail.com'],
+      replyTo: contactData.email,
+      subject: `Contact Form: ${contactData.name}`,
+      html: emailHtml,
+    });
+
+    console.log('Contact message sent:', result);
+    return result;
+  } catch (error) {
+    console.error('Error sending contact message:', error);
+    throw error;
+  }
+}

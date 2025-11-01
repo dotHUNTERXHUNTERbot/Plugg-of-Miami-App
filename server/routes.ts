@@ -12,7 +12,7 @@ import {
 import { z } from "zod";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { setupWebSocket } from "./websocket";
-import { sendBookingNotification, sendCustomerConfirmation } from "./lib/resend";
+import { sendBookingNotification, sendCustomerConfirmation, sendContactMessage } from "./lib/resend";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication middleware
@@ -162,6 +162,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(booking);
     } catch (error: any) {
       res.status(500).json({ message: "Error fetching booking: " + error.message });
+    }
+  });
+
+  // Contact form submission
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const contactSchema = z.object({
+        name: z.string().min(1),
+        email: z.string().email(),
+        phone: z.string().optional(),
+        message: z.string().min(1),
+      });
+
+      const contactData = contactSchema.parse(req.body);
+      
+      // Send email notification asynchronously (don't block response)
+      sendContactMessage({
+        name: contactData.name,
+        email: contactData.email,
+        phone: contactData.phone,
+        message: contactData.message,
+      }).catch(emailError => {
+        console.error('Failed to send contact message email:', emailError);
+      });
+      
+      res.status(200).json({ message: "Contact message sent successfully" });
+    } catch (error: any) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid contact data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Error sending contact message: " + error.message });
     }
   });
 
