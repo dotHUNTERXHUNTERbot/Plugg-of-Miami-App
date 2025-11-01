@@ -1,0 +1,418 @@
+// SeamlessHomeScreen.tsx
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  ImageBackground,
+  Platform,
+} from "react-native";
+
+const COLORS = {
+  bg: "#0F1216",               // dark base
+  surface: "rgba(18, 21, 26, 0.6)",
+  surfaceSolid: "#171B20",
+  accent: "#F2A65A",           // warm accent (can swap to your brand)
+  accentSoft: "rgba(242, 166, 90, 0.25)",
+  text: "#FFFFFF",
+  textMuted: "rgba(255,255,255,0.6)",
+  stroke: "rgba(255,255,255,0.06)",
+};
+
+const FlushButton = ({
+  label,
+  icon,
+  active = false,
+  onPress,
+}: {
+  label: string;
+  icon?: React.ReactNode;
+  active?: boolean;
+  onPress?: () => void;
+}) => {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={onPress}
+      style={[
+        styles.flushBtn,
+        active && {
+          backgroundColor: "rgba(242, 166, 90, 0.09)",
+          borderColor: "rgba(242, 166, 90, 0.2)",
+        },
+      ]}
+    >
+      <View style={styles.flushBtnInner}>
+        {icon ? <View style={styles.flushIcon}>{icon}</View> : null}
+        <Text
+          style={[
+            styles.flushLabel,
+            active && { color: COLORS.text },
+          ]}
+          numberOfLines={1}
+        >
+          {label}
+        </Text>
+        {active ? <View style={styles.activeDot} /> : null}
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+const SeamlessHomeScreen = () => {
+  return (
+    <SafeAreaView style={styles.safe}>
+      {/* layered background (can swap to your image) */}
+      <ImageBackground
+        source={require("./assets/miami-bg.png")} // or comment this out if you don't have it
+        resizeMode="cover"
+        style={styles.bgImage}
+        imageStyle={{ opacity: 0.22 }}
+      >
+        {/* overlay to blend the bg */}
+        <View style={styles.overlay} />
+
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Top bar */}
+          <View style={styles.header}>
+            <View>
+              <Text style={styles.subtitle}>Plugg of Miami</Text>
+              <Text style={styles.title}>Hey, Munzer 👋</Text>
+            </View>
+            <View style={styles.profileDot} />
+          </View>
+
+          {/* Search / action */}
+          <View style={styles.searchBox}>
+            <TextInput
+              placeholder="Search spots, plugs, drops..."
+              placeholderTextColor="rgba(255,255,255,0.4)"
+              style={styles.input}
+            />
+            <TouchableOpacity style={styles.searchBtn}>
+              <Text style={styles.searchBtnText}>Go</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Flush actions row */}
+          <View style={styles.flushRow}>
+            <FlushButton label="Nearby" active />
+            <FlushButton label="Map view" />
+            <FlushButton label="Trending" />
+            <FlushButton label="My plugs" />
+          </View>
+
+          {/* Blended cards */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Today’s drops</Text>
+            <Text style={styles.sectionLink}>View all</Text>
+          </View>
+
+          <View style={styles.cardGrid}>
+            <View style={styles.card}>
+              <View style={styles.cardTop}>
+                <Text style={styles.cardTitle}>Wynwood Link</Text>
+                <Text style={styles.cardBadge}>LIVE</Text>
+              </View>
+              <Text style={styles.cardText}>
+                0.8 mi • updated 6 min ago
+              </Text>
+              <View style={styles.cardFooter}>
+                <Text style={styles.cardFootText}>Open in map</Text>
+                <View style={styles.pill} />
+              </View>
+            </View>
+
+            <View style={styles.card}>
+              <View style={styles.cardTop}>
+                <Text style={styles.cardTitle}>Brickell Line</Text>
+                <Text style={[styles.cardBadge, { backgroundColor: "rgba(29, 209, 161, 0.18)", color: "#1DD1A1" }]}>
+                  HOT
+                </Text>
+              </View>
+              <Text style={styles.cardText}>
+                1.4 mi • 14 spots
+              </Text>
+              <View style={styles.cardFooter}>
+                <Text style={styles.cardFootText}>Preview</Text>
+                <View style={styles.pill} />
+              </View>
+            </View>
+          </View>
+
+          {/* Bottom big blended block (can host Mapbox) */}
+          <View style={styles.bigBlock}>
+            <View style={styles.bigBlockHeader}>
+              <Text style={styles.bigBlockTitle}>Map session</Text>
+              <Text style={styles.bigBlockSubtitle}>Seamless view • Android ready</Text>
+            </View>
+            <View style={styles.bigBlockBody}>
+              {/* 👉 Here you can drop your <MapboxGL.MapView ... /> */}
+              <View style={styles.mapPlaceholder}>
+                <Text style={styles.mapText}>MAPBOX GOES HERE</Text>
+              </View>
+            </View>
+            <View style={styles.bigBlockFooter}>
+              <TouchableOpacity style={styles.primaryAction}>
+                <Text style={styles.primaryText}>Start route</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.secondaryAction}>
+                <Text style={styles.secondaryText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* bottom spacing */}
+          <View style={{ height: 28 }} />
+        </ScrollView>
+      </ImageBackground>
+    </SafeAreaView>
+  );
+};
+
+export default SeamlessHomeScreen;
+
+// If you use `react-native-linear-gradient`, wrap screens/cards like:
+// <LinearGradient colors={["#0F1216", "rgba(15,18,22,0)"]} style={styles.bgImage}>...</LinearGradient>
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: COLORS.bg,
+  },
+  bgImage: {
+    flex: 1,
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(15,18,22,0.82)",
+  },
+  scroll: {
+    paddingHorizontal: 18,
+    paddingTop: Platform.OS === "android" ? 30 : 10,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 24,
+  },
+  subtitle: {
+    color: COLORS.textMuted,
+    fontSize: 13,
+  },
+  title: {
+    color: COLORS.text,
+    fontSize: 26,
+    fontWeight: "600",
+  },
+  profileDot: {
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    backgroundColor: "rgba(255,255,255,0.08)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.05)",
+  },
+  searchBox: {
+    flexDirection: "row",
+    backgroundColor: "rgba(11, 13, 18, 0.35)",
+    borderColor: "rgba(255,255,255,0.05)",
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    alignItems: "center",
+    marginBottom: 14,
+  },
+  input: {
+    flex: 1,
+    color: COLORS.text,
+    fontSize: 14,
+    paddingVertical: 6,
+  },
+  searchBtn: {
+    backgroundColor: COLORS.accent,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 12,
+  },
+  searchBtnText: {
+    color: "#0E0F10",
+    fontWeight: "600",
+  },
+  flushRow: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 20,
+  },
+  flushBtn: {
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "transparent",
+    backgroundColor: "rgba(22,25,29,0.25)",
+  },
+  flushBtnInner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+  },
+  flushIcon: {
+    width: 16,
+    height: 16,
+    borderRadius: 4,
+    backgroundColor: "rgba(255,255,255,0.06)",
+  },
+  flushLabel: {
+    color: COLORS.textMuted,
+    fontSize: 13,
+  },
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 999,
+    backgroundColor: COLORS.accent,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    color: COLORS.text,
+    fontSize: 17,
+    fontWeight: "600",
+  },
+  sectionLink: {
+    color: COLORS.textMuted,
+    fontSize: 13,
+  },
+  cardGrid: {
+    flexDirection: "row",
+    gap: 14,
+    marginBottom: 20,
+  },
+  card: {
+    flex: 1,
+    backgroundColor: "rgba(16,18,22,0.4)",
+    borderColor: "rgba(255,255,255,0.02)",
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 14,
+    backdropFilter: "blur(5px)" as any, // ignored on RN but keeps intent
+  },
+  cardTop: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 4,
+  },
+  cardTitle: {
+    color: COLORS.text,
+    fontSize: 15,
+    fontWeight: "500",
+  },
+  cardBadge: {
+    fontSize: 11,
+    color: COLORS.accent,
+    backgroundColor: "rgba(242,166,90,0.12)",
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  cardText: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    marginBottom: 16,
+  },
+  cardFooter: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  cardFootText: {
+    color: COLORS.text,
+    fontWeight: "500",
+    fontSize: 13,
+  },
+  pill: {
+    width: 34,
+    height: 4,
+    borderRadius: 999,
+    backgroundColor: "rgba(242,166,90,0.45)",
+  },
+  bigBlock: {
+    backgroundColor: "rgba(13, 15, 18, 0.55)",
+    borderColor: "rgba(255,255,255,0.02)",
+    borderWidth: 1,
+    borderRadius: 24,
+    marginTop: 6,
+    padding: 14,
+  },
+  bigBlockHeader: {
+    marginBottom: 10,
+  },
+  bigBlockTitle: {
+    color: COLORS.text,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  bigBlockSubtitle: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    marginTop: 3,
+  },
+  bigBlockBody: {
+    overflow: "hidden",
+    borderRadius: 18,
+  },
+  mapPlaceholder: {
+    height: 180,
+    backgroundColor: "rgba(3,3,3,0.28)",
+    borderColor: "rgba(255,255,255,0.03)",
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  mapText: {
+    color: "rgba(255,255,255,0.4)",
+    fontSize: 12,
+    letterSpacing: 1,
+  },
+  bigBlockFooter: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 12,
+  },
+  primaryAction: {
+    flex: 1,
+    backgroundColor: COLORS.accent,
+    borderRadius: 14,
+    paddingVertical: 10,
+    alignItems: "center",
+  },
+  primaryText: {
+    color: "#0B0C0F",
+    fontWeight: "600",
+  },
+  secondaryAction: {
+    width: 60,
+    backgroundColor: "rgba(15,18,22,0.35)",
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  secondaryText: {
+    color: COLORS.text,
+  },
+});
