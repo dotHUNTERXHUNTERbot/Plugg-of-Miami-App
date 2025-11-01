@@ -105,12 +105,12 @@ export default function Footer() {
             © 2025 Plugg of Miami. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link href="/" data-testid="link-footer-privacy">
-              <span className="hover:text-primary transition-colors cursor-pointer">Privacy Policy</span>
+            <Link href="/profile" data-testid="link-footer-privacy">
+              <span className="hover:text-primary transition-colors cursor-pointer">Contact Us</span>
             </Link>
-            <Link href="/" data-testid="link-footer-terms">
-              <span className="hover:text-primary transition-colors cursor-pointer">Terms of Service</span>
-            </Link>
+            <a href="https://www.instagram.com/pluggofmia?igsh=cGN3NnUzazU5YmU4" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors cursor-pointer" data-testid="link-footer-instagram-bottom">
+              Follow Us
+            </a>
           </div>
         </div>
       </div>
