@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,13 +16,14 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Calendar, DollarSign } from "lucide-react";
 import type { Vehicle, Yacht, Jetski } from "@shared/schema";
 
 export default function BookingPage() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [showSuccess, setShowSuccess] = useState(false);
+  const [bookedDetails, setBookedDetails] = useState<{ rentalName: string; price: string; duration: string; pickupDate?: string; pickupTime?: string } | null>(null);
   
   const [formData, setFormData] = useState({
     fullName: "",
@@ -51,12 +52,43 @@ export default function BookingPage() {
     queryKey: ["/api/jetskis"],
   });
 
+  // Calculate total price based on selected rental and duration
+  const calculatedPrice = useMemo(() => {
+    const duration = parseInt(formData.duration) || 0;
+    
+    if (formData.rentalType === "vehicle" && formData.vehicleId) {
+      const vehicle = vehicles?.find(v => v.id === formData.vehicleId);
+      if (vehicle) {
+        return parseFloat(vehicle.pricePerDay) * duration;
+      }
+    } else if (formData.rentalType === "yacht" && formData.yachtId) {
+      const yacht = yachts?.find(y => y.id === formData.yachtId);
+      if (yacht) {
+        // Yachts are booked per day, using 4-hour rate as daily base price
+        // Duration for yachts is in days
+        return parseFloat(yacht.price4Hours) * duration;
+      }
+    } else if (formData.rentalType === "jetski" && formData.jetskiId) {
+      const jetski = jetskis?.find(j => j.id === formData.jetskiId);
+      if (jetski) {
+        // Jetskis are hourly rentals
+        return parseFloat(jetski.pricePerHour) * duration;
+      }
+    }
+    
+    return 0;
+  }, [formData.rentalType, formData.vehicleId, formData.yachtId, formData.jetskiId, formData.duration, vehicles, yachts, jetskis]);
+
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => {
       const updates: any = { [field]: value };
       
       if (field === "rentalType") {
         updates.durationUnit = value === "jetski" ? "hours" : "days";
+        // Reset selection when changing rental type
+        updates.vehicleId = "";
+        updates.yachtId = "";
+        updates.jetskiId = "";
       }
       
       return { ...prev, ...updates };
@@ -95,15 +127,34 @@ export default function BookingPage() {
         returnDate: returnDateTime.toISOString(),
         pickupLocation: "Miami, FL",
         additionalRequests: formData.additionalRequests || "",
-        totalPrice: "0",
+        totalPrice: calculatedPrice.toFixed(2),
       });
     },
     onSuccess: () => {
+      // Capture booking details for success modal
+      let rentalName = "";
+      if (formData.rentalType === "vehicle" && formData.vehicleId) {
+        rentalName = vehicles?.find(v => v.id === formData.vehicleId)?.name || "Vehicle";
+      } else if (formData.rentalType === "yacht" && formData.yachtId) {
+        rentalName = yachts?.find(y => y.id === formData.yachtId)?.name || "Yacht";
+      } else if (formData.rentalType === "jetski" && formData.jetskiId) {
+        rentalName = jetskis?.find(j => j.id === formData.jetskiId)?.name || "Jetski";
+      }
+      
+      const pickupDateTime = new Date(`${formData.pickupDate}T${formData.pickupTime}`);
+      
+      setBookedDetails({
+        rentalName,
+        price: calculatedPrice.toFixed(2),
+        duration: `${formData.duration} ${formData.durationUnit}`,
+        pickupDate: pickupDateTime.toLocaleDateString(),
+        pickupTime: pickupDateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      });
       setShowSuccess(true);
       setTimeout(() => {
         queryClient.invalidateQueries({ queryKey: ["/api/bookings"] });
         setLocation("/vehicles");
-      }, 2500);
+      }, 3500);
     },
     onError: (error: Error) => {
       toast({
@@ -127,7 +178,7 @@ export default function BookingPage() {
       transition={{ duration: 0.3 }}
     >
       <AnimatePresence>
-        {showSuccess && (
+        {showSuccess && bookedDetails && (
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -135,7 +186,7 @@ export default function BookingPage() {
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="bg-card p-8 rounded-lg shadow-2xl text-center max-w-md mx-4"
+              className="bg-card p-8 rounded-lg shadow-2xl text-center max-w-md mx-4 border-2 border-primary/20"
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", duration: 0.5 }}
@@ -155,13 +206,38 @@ export default function BookingPage() {
               >
                 Booking Confirmed!
               </motion.h2>
-              <motion.p
-                className="text-muted-foreground"
+              <motion.div
+                className="bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 p-4 rounded-lg mt-4 mb-4 space-y-2"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                We'll contact you within 24 hours to confirm your reservation.
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Rental:</span>
+                  <span className="font-semibold">{bookedDetails.rentalName}</span>
+                </div>
+                {bookedDetails.pickupDate && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-muted-foreground">Pickup:</span>
+                    <span className="font-semibold">{bookedDetails.pickupDate} at {bookedDetails.pickupTime}</span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Duration:</span>
+                  <span className="font-semibold">{bookedDetails.duration}</span>
+                </div>
+                <div className="flex justify-between items-center pt-2 border-t">
+                  <span className="text-sm text-muted-foreground">Est. Total:</span>
+                  <span className="text-xl font-bold text-primary">${bookedDetails.price}</span>
+                </div>
+              </motion.div>
+              <motion.p
+                className="text-sm text-muted-foreground"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                We'll contact you within 24 hours to confirm your reservation. A confirmation email has been sent to {formData.email}.
               </motion.p>
             </motion.div>
           </motion.div>
@@ -293,10 +369,12 @@ export default function BookingPage() {
                     id="pickupDate"
                     type="date"
                     required
+                    min={new Date().toISOString().split('T')[0]}
                     value={formData.pickupDate}
                     onChange={(e) => handleChange("pickupDate", e.target.value)}
                     data-testid="input-pickup-date"
                   />
+                  <p className="text-xs text-muted-foreground">Select today or a future date</p>
                 </div>
 
                 <div className="space-y-2">
@@ -338,6 +416,27 @@ export default function BookingPage() {
                   data-testid="textarea-requests"
                 />
               </div>
+
+              {calculatedPrice > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 p-6 rounded-lg border-2 border-primary/20"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="w-5 h-5 text-secondary" />
+                      <span className="text-lg font-semibold text-foreground">Estimated Total:</span>
+                    </div>
+                    <span className="text-3xl font-bold text-primary" data-testid="text-total-price">
+                      ${calculatedPrice.toFixed(2)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    * Final price may vary based on additional services and requirements
+                  </p>
+                </motion.div>
+              )}
 
               <Button
                 type="submit"

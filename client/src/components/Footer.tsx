@@ -25,22 +25,22 @@ export default function Footer() {
               Quick Links
             </h4>
             <div className="space-y-2">
-              <Link href="/" data-testid="link-footer-fleet">
+              <Link href="/vehicles" data-testid="link-footer-fleet">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  Fleet
+                  Vehicles
                 </div>
               </Link>
-              <Link href="/" data-testid="link-footer-pricing">
+              <Link href="/yachts" data-testid="link-footer-yachts">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  Pricing
+                  Yachts & Jetskis
                 </div>
               </Link>
-              <Link href="/" data-testid="link-footer-faqs">
+              <Link href="/booking" data-testid="link-footer-booking">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  FAQs
+                  Book Now
                 </div>
               </Link>
-              <Link href="/" data-testid="link-footer-contact">
+              <Link href="/profile" data-testid="link-footer-contact">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                   Contact
                 </div>
@@ -50,27 +50,27 @@ export default function Footer() {
 
           <div>
             <h4 className="font-semibold mb-4" data-testid="text-footer-categories">
-              Categories
+              Vehicle Categories
             </h4>
             <div className="space-y-2">
-              <Link href="/" data-testid="link-footer-economy">
+              <Link href="/vehicles" data-testid="link-footer-exotic">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  Economy
+                  Exotic
                 </div>
               </Link>
-              <Link href="/" data-testid="link-footer-suv">
-                <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  SUV
-                </div>
-              </Link>
-              <Link href="/" data-testid="link-footer-luxury">
+              <Link href="/vehicles" data-testid="link-footer-luxury">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                   Luxury
                 </div>
               </Link>
-              <Link href="/" data-testid="link-footer-exotic">
+              <Link href="/vehicles" data-testid="link-footer-suv">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                  Exotic
+                  SUV
+                </div>
+              </Link>
+              <Link href="/yachts" data-testid="link-footer-yachts-category">
+                <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+                  Yachts
                 </div>
               </Link>
             </div>
