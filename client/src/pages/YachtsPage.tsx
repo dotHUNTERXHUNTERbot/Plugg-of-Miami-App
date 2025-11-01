@@ -269,9 +269,9 @@ export default function YachtsPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
-                  {yacht.image ? (
+                  {resolveImage(yacht.image) ? (
                     <img 
-                      src={resolveImage(yacht.image)} 
+                      src={resolveImage(yacht.image)!} 
                       alt={yacht.name}
                       className="w-full h-full object-cover"
                       data-testid={`img-yacht-${yacht.id}`}
@@ -367,9 +367,9 @@ export default function YachtsPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
-                  {jetski.image ? (
+                  {resolveImage(jetski.image) ? (
                     <img 
-                      src={resolveImage(jetski.image)} 
+                      src={resolveImage(jetski.image)!} 
                       alt={jetski.name}
                       className="w-full h-full object-cover"
                       data-testid={`img-jetski-${jetski.id}`}

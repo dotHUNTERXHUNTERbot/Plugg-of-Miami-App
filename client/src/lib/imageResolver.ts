@@ -48,14 +48,14 @@ const imageMap: Record<string, string> = {
   'Yamaha_Waverunner_jetski_rental_922e9726.png': jetski,
 };
 
-export function resolveImage(imagePath: string | null): string {
-  if (!imagePath) return '';
+export function resolveImage(imagePath: string | null): string | null {
+  if (!imagePath) return null;
   
   // If it's already a full URL, return as-is
   if (imagePath.startsWith('http')) {
     return imagePath;
   }
   
-  // Look up in our image map
-  return imageMap[imagePath] || '';
+  // Look up in our image map, return null if not found to trigger fallback UI
+  return imageMap[imagePath] || null;
 }

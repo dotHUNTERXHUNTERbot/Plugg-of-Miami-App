@@ -215,12 +215,18 @@ export default function VehiclesPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
-                  <img 
-                    src={resolveImage(vehicle.image)} 
-                    alt={vehicle.name}
-                    className="w-full h-full object-cover"
-                    data-testid={`img-vehicle-${vehicle.id}`}
-                  />
+                  {resolveImage(vehicle.image) ? (
+                    <img 
+                      src={resolveImage(vehicle.image)!} 
+                      alt={vehicle.name}
+                      className="w-full h-full object-cover"
+                      data-testid={`img-vehicle-${vehicle.id}`}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-muted">
+                      <Car className="w-16 h-16 text-muted-foreground" />
+                    </div>
+                  )}
                 </div>
                 
                 <div className="grid grid-cols-2 gap-3 text-sm">
