@@ -9,6 +9,7 @@ import { Car, Users, Fuel, Luggage, Search, SlidersHorizontal } from "lucide-rea
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Vehicle } from "@shared/schema";
+import { resolveImage } from "@/lib/imageResolver";
 
 export default function VehiclesPage() {
   const { data: vehicles, isLoading } = useQuery<Vehicle[]>({
@@ -215,7 +216,7 @@ export default function VehiclesPage() {
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
                   <img 
-                    src={vehicle.image} 
+                    src={resolveImage(vehicle.image)} 
                     alt={vehicle.name}
                     className="w-full h-full object-cover"
                     data-testid={`img-vehicle-${vehicle.id}`}

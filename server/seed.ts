@@ -5,7 +5,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "C8 3LT",
     category: "Exotic",
-    image: "https://www.pluggofmiami.com/assets/c8-corvette-BGVTVBWg.jpg",
+    image: "C8_Corvette_exotic_sports_car_984f3958.png",
     pricePerDay: "350.00",
     deposit: "1000.00",
     passengers: 2,
@@ -17,7 +17,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Mercedes C300",
     category: "Luxury",
-    image: "https://www.pluggofmiami.com/assets/c300-D1qUSRr5.jpg",
+    image: "Mercedes_C300_luxury_sedan_c38da687.png",
     pricePerDay: "200.00",
     deposit: "500.00",
     passengers: 5,
@@ -29,7 +29,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Tesla Model Y",
     category: "Electric",
-    image: "https://www.pluggofmiami.com/assets/tesla-model-y-DA0CXKrk.jpg",
+    image: "Tesla_Model_Y_electric_SUV_4332c9b8.png",
     pricePerDay: "200.00",
     deposit: "500.00",
     passengers: 5,
@@ -41,7 +41,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "BMW 330i M Package",
     category: "Luxury",
-    image: "https://www.pluggofmiami.com/assets/bmw-330i-BfLWkML4.jpg",
+    image: "BMW_330i_M_Package_sedan_1cb5e2d4.png",
     pricePerDay: "250.00",
     deposit: "500.00",
     passengers: 5,
@@ -53,7 +53,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Slingshot",
     category: "Exotic",
-    image: "https://www.pluggofmiami.com/assets/slingshot-CcvG6c3N.jpg",
+    image: "Polaris_Slingshot_three-wheeler_e92ac2b7.png",
     pricePerDay: "200.00",
     deposit: "500.00",
     passengers: 2,
@@ -65,7 +65,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Cadillac CT4-V",
     category: "Luxury",
-    image: "https://www.pluggofmiami.com/assets/cadillac-ct4v-DCqjPou7.jpeg",
+    image: "Cadillac_CT4-V_performance_sedan_72c934bd.png",
     pricePerDay: "200.00",
     deposit: "500.00",
     passengers: 5,
@@ -77,7 +77,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Porsche Macan S",
     category: "SUV",
-    image: "https://www.pluggofmiami.com/assets/porsche-macan-CH5h1Oi7.jpg",
+    image: "Porsche_Macan_S_luxury_SUV_d807e66b.png",
     pricePerDay: "250.00",
     deposit: "500.00",
     passengers: 5,
@@ -89,7 +89,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Lexus RCF",
     category: "Luxury",
-    image: "https://www.pluggofmiami.com/assets/lexus-rcf-Bbu06Unk.jpg",
+    image: "Lexus_RCF_sports_coupe_06b9d7dd.png",
     pricePerDay: "300.00",
     deposit: "750.00",
     passengers: 4,
@@ -101,7 +101,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Mercedes G63",
     category: "SUV",
-    image: "https://www.pluggofmiami.com/assets/g63-CqjoL3Vo.jpg",
+    image: "Mercedes_G63_AMG_SUV_a7196e38.png",
     pricePerDay: "750.00",
     deposit: "1000.00",
     passengers: 5,
@@ -113,7 +113,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Rolls Royce Cullinan",
     category: "Ultra Luxury",
-    image: "https://www.pluggofmiami.com/assets/rolls-cullinan-C96lxzqV.jpg",
+    image: "Rolls_Royce_Cullinan_ultra-luxury_SUV_3de9b80c.png",
     pricePerDay: "1200.00",
     deposit: "1000.00",
     passengers: 5,
@@ -125,7 +125,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Lamborghini Urus",
     category: "Exotic",
-    image: "https://www.pluggofmiami.com/assets/lambo-urus-NZ-vzeeR.jpg",
+    image: "Lamborghini_Urus_exotic_SUV_7965aa36.png",
     pricePerDay: "1000.00",
     deposit: "1000.00",
     passengers: 5,
@@ -137,7 +137,7 @@ const initialVehicles: InsertVehicle[] = [
   {
     name: "Maybach SUV",
     category: "Ultra Luxury",
-    image: "https://www.pluggofmiami.com/assets/maybach-suv-BYY7RX4o.jpg",
+    image: "Maybach_SUV_ultra-luxury_f0670178.png",
     pricePerDay: "900.00",
     deposit: "1000.00",
     passengers: 5,
@@ -152,7 +152,7 @@ const initialYachts: InsertYacht[] = [
   {
     name: "45ft Searay Sundance",
     size: "45ft",
-    image: "https://www.pluggofmiami.com/assets/yacht-hero-DqtfQof1.jpg",
+    image: "45ft_Sea_Ray_Sundancer_yacht_c8f07e9b.png",
     price4Hours: "1150.00",
     price5Hours: "1375.00",
     price6Hours: "1625.00",
@@ -161,7 +161,7 @@ const initialYachts: InsertYacht[] = [
   {
     name: "50ft Four Winn",
     size: "50ft",
-    image: "https://www.pluggofmiami.com/assets/yacht-hero-DqtfQof1.jpg",
+    image: "50ft_Four_Winns_yacht_10b019fb.png",
     price4Hours: "1500.00",
     price5Hours: "1725.00",
     price6Hours: "1950.00",
@@ -170,7 +170,7 @@ const initialYachts: InsertYacht[] = [
   {
     name: '55ft SeaRay Sedan Bridge "PALANTUR"',
     size: "55ft",
-    image: "https://www.pluggofmiami.com/assets/yacht-hero-DqtfQof1.jpg",
+    image: "55ft_Sea_Ray_Sedan_Bridge_yacht_8b0fe8fb.png",
     price4Hours: "1450.00",
     price5Hours: "1650.00",
     price6Hours: "1850.00",
@@ -179,7 +179,7 @@ const initialYachts: InsertYacht[] = [
   {
     name: "58ft Sea Ray Sundancer",
     size: "58ft",
-    image: "https://www.pluggofmiami.com/assets/yacht-hero-DqtfQof1.jpg",
+    image: "58ft_Sea_Ray_Sundancer_yacht_ddb6faa7.png",
     price4Hours: "1750.00",
     price5Hours: "2400.00",
     price6Hours: "2750.00",
@@ -188,7 +188,7 @@ const initialYachts: InsertYacht[] = [
   {
     name: '67ft Hulk',
     size: "67ft",
-    image: "https://www.pluggofmiami.com/assets/yacht-hero-DqtfQof1.jpg",
+    image: "67ft_Hulk_mega_yacht_6fd156a6.png",
     price4Hours: "2000.00",
     price5Hours: "2400.00",
     price6Hours: "2750.00",
@@ -200,7 +200,7 @@ const initialJetskis: InsertJetski[] = [
   {
     name: "Jetski Rental",
     pricePerHour: "150.00",
-    image: null,
+    image: "Yamaha_Waverunner_jetski_rental_922e9726.png",
     available: 10,
   },
 ];

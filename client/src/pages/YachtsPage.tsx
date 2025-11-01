@@ -9,6 +9,7 @@ import { Anchor, Waves, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Yacht, Jetski } from "@shared/schema";
+import { resolveImage } from "@/lib/imageResolver";
 
 export default function YachtsPage() {
   const { data: yachts, isLoading: isLoadingYachts } = useQuery<Yacht[]>({
@@ -270,7 +271,7 @@ export default function YachtsPage() {
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
                   {yacht.image ? (
                     <img 
-                      src={yacht.image ?? undefined} 
+                      src={resolveImage(yacht.image)} 
                       alt={yacht.name}
                       className="w-full h-full object-cover"
                       data-testid={`img-yacht-${yacht.id}`}
@@ -368,7 +369,7 @@ export default function YachtsPage() {
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
                   {jetski.image ? (
                     <img 
-                      src={jetski.image ?? undefined} 
+                      src={resolveImage(jetski.image)} 
                       alt={jetski.name}
                       className="w-full h-full object-cover"
                       data-testid={`img-jetski-${jetski.id}`}
