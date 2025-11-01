@@ -40,7 +40,7 @@ export default function Footer() {
                   Book Now
                 </div>
               </Link>
-              <Link href="/profile" data-testid="link-footer-contact">
+              <Link href="/contact" data-testid="link-footer-contact">
                 <div className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                   Contact
                 </div>
