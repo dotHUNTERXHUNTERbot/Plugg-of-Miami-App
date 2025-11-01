@@ -62,11 +62,52 @@ export default function ProfilePage() {
           </p>
         </motion.div>
 
+        {/* Quick Action Buttons */}
+        <motion.div
+          className="mb-6 grid grid-cols-2 gap-4"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
+          <Button 
+            variant="outline" 
+            className="w-full gap-2 hover-elevate h-16"
+            data-testid="button-profile-call"
+            asChild
+          >
+            <a href="tel:+15618736288">
+              <Phone className="w-5 h-5" />
+              <div className="text-left flex-1">
+                <div className="text-xs text-muted-foreground">Call Us</div>
+                <div className="font-semibold">(561) 873-6288</div>
+              </div>
+            </a>
+          </Button>
+          <Button 
+            variant="outline" 
+            className="w-full gap-2 hover-elevate h-16"
+            data-testid="button-profile-instagram"
+            asChild
+          >
+            <a 
+              href="https://www.instagram.com/pluggofmia?igsh=cGN3NnUzazU5YmU4" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Instagram className="w-5 h-5" />
+              <div className="text-left flex-1">
+                <div className="text-xs text-muted-foreground">Follow Us</div>
+                <div className="font-semibold">@pluggofmia</div>
+              </div>
+            </a>
+          </Button>
+        </motion.div>
+
         <div className="space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
           >
             <Card>
               <CardHeader>

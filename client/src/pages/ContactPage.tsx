@@ -84,11 +84,52 @@ export default function ContactPage() {
           </p>
         </motion.div>
 
+        {/* Quick Action Buttons */}
+        <motion.div
+          className="mb-6 grid grid-cols-2 gap-4"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
+          <Button 
+            variant="outline" 
+            className="w-full gap-2 hover-elevate h-16"
+            data-testid="button-call-now"
+            asChild
+          >
+            <a href="tel:+15618736288">
+              <Phone className="w-5 h-5" />
+              <div className="text-left flex-1">
+                <div className="text-xs text-muted-foreground">Call Us Now</div>
+                <div className="font-semibold">(561) 873-6288</div>
+              </div>
+            </a>
+          </Button>
+          <Button 
+            variant="outline" 
+            className="w-full gap-2 hover-elevate h-16"
+            data-testid="button-visit-instagram"
+            asChild
+          >
+            <a 
+              href="https://www.instagram.com/pluggofmia?igsh=cGN3NnUzazU5YmU4" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Instagram className="w-5 h-5" />
+              <div className="text-left flex-1">
+                <div className="text-xs text-muted-foreground">Follow Us</div>
+                <div className="font-semibold">@pluggofmia</div>
+              </div>
+            </a>
+          </Button>
+        </motion.div>
+
         <div className="grid md:grid-cols-2 gap-6">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
           >
             <Card>
               <CardHeader>
@@ -104,6 +145,7 @@ export default function ContactPage() {
                     <Input
                       id="name"
                       name="name"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your full name"
@@ -118,6 +160,7 @@ export default function ContactPage() {
                       id="email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="your@email.com"
@@ -132,11 +175,14 @@ export default function ContactPage() {
                       id="phone"
                       name="phone"
                       type="tel"
+                      autoComplete="tel"
+                      pattern="[\d\s\(\)\-\+]+"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="(555) 123-4567"
                       data-testid="input-contact-phone"
                     />
+                    <p className="text-xs text-muted-foreground">Optional - for faster response</p>
                   </div>
 
                   <div className="space-y-2">

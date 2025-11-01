@@ -1,10 +1,13 @@
+import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Anchor, Waves } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Anchor, Waves, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import type { Yacht, Jetski } from "@shared/schema";
 
 export default function YachtsPage() {
@@ -15,6 +18,71 @@ export default function YachtsPage() {
   const { data: jetskis, isLoading: isLoadingJetskis } = useQuery<Jetski[]>({
     queryKey: ["/api/jetskis"],
   });
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedType, setSelectedType] = useState<string>("All");
+  const [sortBy, setSortBy] = useState<string>("name");
+
+  // Filter and sort yachts
+  const filteredYachts = useMemo(() => {
+    if (!yachts) return [];
+    if (selectedType !== "All" && selectedType !== "Yachts") return [];
+
+    let filtered = yachts;
+
+    // Search filter
+    if (searchQuery) {
+      filtered = filtered.filter(y => 
+        y.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        y.size.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    // Sort
+    const sorted = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case "price-low":
+          return parseFloat(a.price4Hours) - parseFloat(b.price4Hours);
+        case "price-high":
+          return parseFloat(b.price4Hours) - parseFloat(a.price4Hours);
+        case "name":
+        default:
+          return a.name.localeCompare(b.name);
+      }
+    });
+
+    return sorted;
+  }, [yachts, searchQuery, selectedType, sortBy]);
+
+  // Filter and sort jetskis
+  const filteredJetskis = useMemo(() => {
+    if (!jetskis) return [];
+    if (selectedType !== "All" && selectedType !== "Jetskis") return [];
+
+    let filtered = jetskis;
+
+    // Search filter
+    if (searchQuery) {
+      filtered = filtered.filter(j => 
+        j.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    // Sort
+    const sorted = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case "price-low":
+          return parseFloat(a.pricePerHour) - parseFloat(b.pricePerHour);
+        case "price-high":
+          return parseFloat(b.pricePerHour) - parseFloat(a.pricePerHour);
+        case "name":
+        default:
+          return a.name.localeCompare(b.name);
+      }
+    });
+
+    return sorted;
+  }, [jetskis, searchQuery, selectedType, sortBy]);
 
   if (isLoadingYachts || isLoadingJetskis) {
     return (
@@ -67,28 +135,120 @@ export default function YachtsPage() {
           </p>
         </motion.div>
 
-        <motion.div 
-          className="mb-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+        {/* Search and Filter Section */}
+        <motion.div
+          className="mb-6 space-y-4"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-yacht-section">
-            Luxury Yachts
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Premium yacht rentals with tiered pricing
-          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder="Search by name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+                data-testid="input-search-yachts"
+              />
+            </div>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="sm:w-[200px]" data-testid="select-sort-yachts">
+                <SlidersHorizontal className="w-4 h-4 mr-2" />
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="name">Name (A-Z)</SelectItem>
+                <SelectItem value="price-low">Price (Low to High)</SelectItem>
+                <SelectItem value="price-high">Price (High to Low)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Type Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant={selectedType === "All" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedType("All")}
+              className="rounded-full"
+              data-testid="filter-all"
+            >
+              All
+            </Button>
+            <Button
+              variant={selectedType === "Yachts" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedType("Yachts")}
+              className="rounded-full"
+              data-testid="filter-yachts"
+            >
+              Yachts
+            </Button>
+            <Button
+              variant={selectedType === "Jetskis" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedType("Jetskis")}
+              className="rounded-full"
+              data-testid="filter-jetskis"
+            >
+              Jetskis
+            </Button>
+          </div>
+
+          {/* Results Count */}
+          <div className="text-sm text-muted-foreground">
+            Showing {filteredYachts.length + filteredJetskis.length} {filteredYachts.length + filteredJetskis.length === 1 ? 'rental' : 'rentals'}
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {yachts && yachts.length === 0 && (
-            <div className="col-span-full text-center py-12">
-              <Anchor className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">No yachts available at the moment. Please check back soon.</p>
-            </div>
-          )}
-          {yachts?.map((yacht, index) => (
+        {/* Empty State */}
+        {filteredYachts.length === 0 && filteredJetskis.length === 0 && !isLoadingYachts && !isLoadingJetskis && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center py-16"
+          >
+            <Anchor className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
+            <h3 className="text-xl font-semibold mb-2">No rentals found</h3>
+            <p className="text-muted-foreground mb-4">
+              Try adjusting your search or filter criteria
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedType("All");
+              }}
+              data-testid="button-clear-filters-yachts"
+            >
+              Clear Filters
+            </Button>
+          </motion.div>
+        )}
+
+        {/* Yachts Section */}
+        {filteredYachts.length > 0 && (
+          <>
+            <motion.div 
+              className="mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+            >
+              <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-yacht-section">
+                Luxury Yachts
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Premium yacht rentals with tiered pricing
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <AnimatePresence mode="popLayout">
+                {filteredYachts.map((yacht, index) => (
             <motion.div
               key={yacht.id}
               initial={{ opacity: 0, y: 20 }}
@@ -162,30 +322,31 @@ export default function YachtsPage() {
             </Card>
             </motion.div>
           ))}
-        </div>
-
-        <motion.div 
-          className="mt-16 mb-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-        >
-          <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-jetski-section">
-            Jetski Rentals
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Feel the thrill of the waves with our high-performance jetskis
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {jetskis && jetskis.length === 0 && (
-            <div className="col-span-full text-center py-12">
-              <Waves className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">No jetskis available at the moment. Please check back soon.</p>
+              </AnimatePresence>
             </div>
-          )}
-          {jetskis?.map((jetski, index) => (
+          </>
+        )}
+
+        {/* Jetskis Section */}
+        {filteredJetskis.length > 0 && (
+          <>
+            <motion.div 
+              className="mt-16 mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+            >
+              <h2 className="text-2xl font-bold text-foreground mb-1" data-testid="heading-jetski-section">
+                Jetski Rentals
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Feel the thrill of the waves with our high-performance jetskis
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <AnimatePresence mode="popLayout">
+                {filteredJetskis.map((jetski, index) => (
             <motion.div
               key={jetski.id}
               initial={{ opacity: 0, y: 20 }}
@@ -241,7 +402,10 @@ export default function YachtsPage() {
             </Card>
             </motion.div>
           ))}
-        </div>
+              </AnimatePresence>
+            </div>
+          </>
+        )}
       </div>
     </motion.div>
   );

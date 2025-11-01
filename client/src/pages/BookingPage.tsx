@@ -264,6 +264,8 @@ export default function BookingPage() {
                   id="fullName"
                   type="text"
                   required
+                  autoComplete="name"
+                  placeholder="John Doe"
                   value={formData.fullName}
                   onChange={(e) => handleChange("fullName", e.target.value)}
                   data-testid="input-fullname"
@@ -276,10 +278,13 @@ export default function BookingPage() {
                   id="email"
                   type="email"
                   required
+                  autoComplete="email"
+                  placeholder="john@example.com"
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
                   data-testid="input-email"
                 />
+                <p className="text-xs text-muted-foreground">We'll send your confirmation here</p>
               </div>
 
               <div className="space-y-2">
@@ -288,10 +293,14 @@ export default function BookingPage() {
                   id="phone"
                   type="tel"
                   required
+                  autoComplete="tel"
+                  placeholder="(555) 123-4567"
+                  pattern="[\d\s\(\)\-\+]+"
                   value={formData.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
                   data-testid="input-phone"
                 />
+                <p className="text-xs text-muted-foreground">For booking confirmation and updates</p>
               </div>
 
               <div className="space-y-2">
