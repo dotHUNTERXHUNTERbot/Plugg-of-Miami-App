@@ -11,7 +11,7 @@ This is Plugg of Miami, a mobile-only luxury vehicle rental application featurin
 - ✅ **Vehicle & Yacht Images**: All vehicles and yachts display actual photos from pluggofmiami.com CDN
 - ✅ **Splash Screen**: Animated logo intro with purple/gold gradient background
 - ✅ **Replit Auth**: Login page with sign up and password recovery (OAuth integration with Google, GitHub, Apple)
-- ✅ **Three Rental Categories**: Separate pages for vehicles, yachts, and jetskis with category-specific pricing displays
+- ✅ **Three Rental Categories**: Separate page for vehicles, combined page for yachts and jetskis with category-specific pricing displays
 - ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
 - ✅ **Profile Page**: User info display with logout functionality
 - ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, and Book tabs
@@ -40,8 +40,7 @@ Preferred communication style: Simple, everyday language.
 - Custom feature components in `client/src/components/` (Header, BottomNav, Footer)
 - Pages in `client/src/pages/`:
   - VehiclesPage: Browse 12 exotic vehicles with actual photos, daily rates and deposits
-  - YachtsPage: Browse 5 luxury yachts with images and 4hr/5hr/6hr pricing tiers
-  - JetskisPage: Hourly jetski rentals with pricing info
+  - YachtsPage: Browse 5 luxury yachts with images and 4hr/5hr/6hr pricing tiers, plus jetski rentals with hourly rates (combined water activities page)
   - BookingPage: Polymorphic booking form for all rental types
   - ProfilePage: User profile display with logout
   - LoginPage: Authentication with Replit Auth (email/password + OAuth)
@@ -53,8 +52,7 @@ Preferred communication style: Simple, everyday language.
 - Public routes: LoginPage only
 - Routes defined in `App.tsx`:
   - `/` and `/vehicles` → VehiclesPage
-  - `/yachts` → YachtsPage
-  - `/jetskis` → JetskisPage
+  - `/yachts` → YachtsPage (includes both yachts and jetskis)
   - `/booking` → BookingPage
   - `/profile` → ProfilePage
   - 404 → NotFound
