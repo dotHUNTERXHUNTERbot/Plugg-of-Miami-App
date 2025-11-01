@@ -2,17 +2,19 @@
 
 ## Overview
 
-This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity. All backend data is persisted to a PostgreSQL cloud database.
+This is Plugg of Miami, a mobile-only luxury vehicle rental application featuring exotic cars, yachts, and jetskis. The application provides a streamlined booking experience with a premium purple and gold brand identity, plus social features for connecting users. All backend data is persisted to a PostgreSQL cloud database.
 
-**Recent Updates (October 2025)**:
-- ✅ **Complete Application Rebuild**: Removed social networking features, focused on core rental booking experience
+**Recent Updates (November 2025)**:
+- ✅ **Complete Application Rebuild**: Removed old social networking features, focused on core rental booking experience
 - ✅ **Purple & Gold Theme**: Comprehensive brand identity with purple primary (HSL 267, 75%, 55%) and gold secondary (HSL 45, 95%, 60%) throughout all pages and components
 - ✅ **Database**: PostgreSQL with vehicles (12 exotic cars), yachts (5 with tiered pricing), jetskis (hourly rentals), polymorphic bookings table
 - ✅ **Splash Screen**: Animated logo intro with purple/gold gradient background
-- ✅ **Replit Auth**: Login page with sign up and password recovery (OAuth integration ready)
+- ✅ **Replit Auth**: Login page with sign up and password recovery (OAuth integration with Google, GitHub, Apple)
 - ✅ **Three Rental Categories**: Separate pages for vehicles, yachts, and jetskis with category-specific pricing displays
 - ✅ **Unified Booking System**: Polymorphic booking form supporting all three rental types with dynamic duration units (days/hours)
-- ✅ **Bottom Navigation**: Fixed navigation bar with Vehicles, Yachts, Jetskis, and Book tabs
+- ✅ **Social Map**: Dark seamless design with Google Maps integration, nearby user discovery, real-time location sharing, and chat features
+- ✅ **Profile Page**: User info display with logout functionality
+- ✅ **Bottom Navigation**: Fixed navigation bar with Fleet, Map, Book, Social, and Profile tabs
 - ✅ **Mobile-First Design**: Touch-optimized UI with 44px minimum tap targets and mobile-specific interactions
 
 The tech stack consists of:
@@ -35,19 +37,29 @@ Preferred communication style: Simple, everyday language.
 - Single-page application with route-based code splitting
 - Component hierarchy: Pages → Feature Components → UI Components
 - Shared UI components from shadcn/ui library located in `client/src/components/ui/`
-- Custom feature components in `client/src/components/` (Header, Hero, VehicleFleet, VehicleCard, CategoryFilter, Features, Stats, Footer, MobileBottomNav)
-- Pages in `client/src/pages/` (Home, Booking, NotFound)
-- Mobile-specific components: 
-  - MobileBottomNav: Home, Fleet, Book (slide-up panel) navigation
-  - CategoryFilter: Categories with vehicle counts
-  - VehicleCard: Quick quote calculator, WhatsApp contact button
-  - Booking: Smart defaults, location autocomplete, real-time price calculator
-  - Quick Booking Panel: Slide-up sheet with all vehicles for instant booking
-  - AIChatbot: Floating chat assistant with intelligent responses about vehicles, pricing, and booking
+- Custom feature components in `client/src/components/` (Header, BottomNav, Footer)
+- Pages in `client/src/pages/`:
+  - VehiclesPage: Browse 12 exotic vehicles with daily rates and deposits
+  - YachtsPage: Browse 5 luxury yachts with 4hr/5hr/6hr pricing tiers
+  - JetskisPage: Hourly jetski rentals with pricing info
+  - BookingPage: Polymorphic booking form for all rental types
+  - SocialMapPage: Dark seamless design with Google Maps, nearby users, location sharing
+  - ProfilePage: User profile display with logout
+  - LoginPage: Authentication with Replit Auth (email/password + OAuth)
+  - NotFound: 404 error page
 
 **Routing Strategy**
 - Client-side routing using Wouter (lightweight alternative to React Router)
-- Routes defined in `App.tsx`: Home (`/`), Booking (`/booking`), and catch-all 404
+- Protected routes requiring authentication: All main app pages
+- Public routes: LoginPage only
+- Routes defined in `App.tsx`:
+  - `/` and `/vehicles` → VehiclesPage
+  - `/yachts` → YachtsPage
+  - `/jetskis` → JetskisPage
+  - `/booking` → BookingPage
+  - `/map` and `/social` → SocialMapPage
+  - `/profile` → ProfilePage
+  - 404 → NotFound
 - URL query parameters for passing vehicle selection to booking page
 
 **State Management Approach**
