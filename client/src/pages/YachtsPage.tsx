@@ -122,33 +122,33 @@ export default function YachtsPage() {
                   )}
                 </div>
                 
-                <div className="pt-4 border-t space-y-3">
+                <div className="pt-4 border-t space-y-2">
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted-foreground">4 Hours:</span>
-                    <span className="text-xl font-bold text-primary" data-testid={`text-price-4hr-${yacht.id}`}>
+                    <span className="text-2xl font-bold text-primary" data-testid={`text-price-4hr-${yacht.id}`}>
                       ${yacht.price4Hours}
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between text-sm text-muted-foreground">
-                    <span>+ 1 Hour Free</span>
+                  <div className="text-sm text-muted-foreground text-right">
+                    + 1 Hour Free
                   </div>
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted-foreground">5 Hours:</span>
-                    <span className="text-xl font-bold text-primary" data-testid={`text-price-5hr-${yacht.id}`}>
+                    <span className="text-2xl font-bold text-primary" data-testid={`text-price-5hr-${yacht.id}`}>
                       ${yacht.price5Hours}
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between text-sm text-muted-foreground">
-                    <span>+ 1 Hour Free</span>
+                  <div className="text-sm text-muted-foreground text-right">
+                    + 1 Hour Free
                   </div>
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted-foreground">6 Hours:</span>
-                    <span className="text-xl font-bold text-primary" data-testid={`text-price-6hr-${yacht.id}`}>
+                    <span className="text-2xl font-bold text-primary" data-testid={`text-price-6hr-${yacht.id}`}>
                       ${yacht.price6Hours}
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between text-sm text-muted-foreground">
-                    <span>+ 1 Hour Free</span>
+                  <div className="text-sm text-muted-foreground text-right">
+                    + 1 Hour Free
                   </div>
                 </div>
               </CardContent>
@@ -194,9 +194,14 @@ export default function YachtsPage() {
             >
             <Card className="hover-elevate transition-all duration-300 hover:shadow-lg hover:-translate-y-1" data-testid={`card-jetski-${jetski.id}`}>
               <CardHeader>
-                <CardTitle className="text-xl" data-testid={`text-jetski-name-${jetski.id}`}>
-                  {jetski.name}
-                </CardTitle>
+                <div className="flex items-start justify-between gap-2">
+                  <CardTitle className="text-xl" data-testid={`text-jetski-name-${jetski.id}`}>
+                    {jetski.name}
+                  </CardTitle>
+                  <Badge variant="secondary" data-testid={`badge-type-${jetski.id}`}>
+                    Hourly
+                  </Badge>
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-md overflow-hidden">
@@ -218,11 +223,11 @@ export default function YachtsPage() {
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted-foreground">Hourly Rate:</span>
                     <span className="text-2xl font-bold text-primary" data-testid={`text-price-${jetski.id}`}>
-                      ${jetski.pricePerHour}/hour
+                      ${jetski.pricePerHour}
                     </span>
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Per jetski
+                    Per jetski rental
                   </div>
                 </div>
               </CardContent>

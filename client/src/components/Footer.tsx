@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-card border-t" data-testid="footer">
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
             <h3 className="text-xl font-bold text-primary mb-4" data-testid="text-footer-brand">
               PLUGG OF MIAMI
@@ -50,7 +50,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-semibold mb-4" data-testid="text-footer-categories">
-              Vehicle Categories
+              Categories
             </h4>
             <div className="space-y-2">
               <Link href="/vehicles" data-testid="link-footer-exotic">
